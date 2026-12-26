@@ -1,41 +1,57 @@
 ---
 name: roblox-story-shorts
-description: Make Roblox-style 3D story shorts in 9:16 end to end.
-version: 1.4.0
-author: Karl
+description: Make Roblox-style 3D story shorts in 9:16 end to end, from a one-line idea or a pasted script to simple-English narration with emotion tags, synced music and captions, a PNG preview, and a Windows RENDER.bat for Blender. Use whenever the user asks for a Roblox story, "In this town..." short, a new episode, sends a narration voice file for one, or just says a story idea for their channel, even without naming the skill.
 license: MIT
 metadata:
-  hermes:
-    tags: [roblox, blender, roblox-studio, machinima, vertical-video, storytelling]
-    related_skills: [deskdive-desktop-agent, ytdlp-media-download, 9router-stt, windows-remote-automation]
+  author: Karl (workflow update from a full production run)
+  version: "2.0.0"
 ---
 
-# Roblox-style story shorts (9:16)
+# Roblox story shorts (9:16)
 
-A production skill for the "In this town..." genre: blocky Roblox characters, one narrator, one impossible rule per sentence, word-by-word captions, 2 to 3 minutes at 1080x1920. It covers the whole run from interview to upload file, with two routes for the pixels and a voice step that works with or without money.
+The user says an idea; you run the pipeline below without re-interviewing. Talk to the user in their language (casual Indonesian if that is what they write).
 
-Use it when someone sends reference TikToks of this style and asks how they are made, asks for a Roblox story short, or wants a repeatable series pipeline.
+## Defaults (already decided, do not ask again)
 
-## Hosts this runs on
+- Simple, everyday English a beginner can follow. No rare words ("King", not "Sovereign"). Short sentences.
+- The story ENDS. No cliffhanger, no "part 2". Problem, turn, payoff, warm last line.
+- Strong hook in sentence one; many emotions (happy, confused, shame, sad, anger, crying, fear, shout, relief).
+- About 2 minutes (roughly 330-360 words), up to 3.
+- Voice: ElevenLabs v4, stability about 30, 15-20 emotion tags. The user generates it.
+- R6 look; busy detailed city; expressive faces; textured clothes and ground; words shown in decorated boxes that are locked until age 12 and then crack open; advanced 3D props (crown, trees, bench).
+- Machine: Windows laptop, RTX 3050 4 GB, Blender 5.2.
+- If an idea is missing something, choose it yourself and say so in one line. Ask only if there is no idea at all.
 
-Terminal edition: any agent that can read files and run shell commands, so Claude Code, Codex CLI, Antigravity, Gemini CLI, Cursor, OpenCode, Hermes. The Studio route also needs a desktop session and Studio's MCP server, which the same hosts can drive.
+## Visual bar (required)
 
-Plain chat (Claude in a browser, Gemini, ChatGPT, no tools) cannot run these scripts. For that, use the chat edition: it needs no files and no shell, it produces the script, board, image prompts and voice text for the human to paste elsewhere. Same method, fewer pixels.
+Read `references/style-guide.md` and view `references/style-approved.jpg` before building any preview. Check the new preview against that list, item by item, and fix failures before sending it.
 
-## Start here, in this order
+## Building blocks
 
-1. **Interview.** Six questions, answered before anything is built. `references/interview.md`. Do not skip this and start modelling: the answers decide cast, route, voice and length, and every one of them is expensive to change later.
-2. **Scaffold.** `python3 scripts/new_project.py <dir> --title "ep01 the bell"`. Creates `cast.json`, `style.json`, `board/shots.json`, `board/cues.json`, `audio/vo/`, `scenes/`, `characters/`, `out/`. It never overwrites, so re-running it is safe.
-3. **Script.** Write it before any shot exists. `templates/script-master.md` has the skeleton, a worked 220 word example and the caption segmentation rules.
-4. **Board.** One row per narrated sentence in `board/shots.json`. `templates/example-board.json` is a finished 12 shot board for the example script, useful as a shape to copy.
-5. **Cast.** Real rig (R6 or R15 from Studio's Rig Builder) dressed with catalog hair, clothes and accessories. `cast.json` stores the rig source and the asset ids. Gate: reads at 200 px wide by silhouette and one colour, and a Roblox player calls it a Roblox avatar, not a lookalike.
-6. **Blockout.** Stand-in boxes with final cameras, stills tiled into one contact sheet. Fix framing here, never after texturing.
-7. **Set build.** Replace every box with a real building: recessed windows with frames and sills, roof overhang, cornice, plinth, steps, silhouette breakers, shared PBR textures at real-world scale, shadows on, lit interiors. Rules and gates in `references/set-building.md`.
-8. **Voice.** `scripts/tts.py`, backend picked at the interview. `references/tts-backends.md`.
-9. **Captions and mix.** `scripts/captions.py`, then the delivery settings in this file.
-10. **QA.** Muted first: the story must read from images alone. Then with sound. Then in the app on a phone, where the UI eats pixels.
+`templates/blocks.py` has one short example per element (building, textures, tree, bench, car and lamp, characters, word boxes, crown); `references/blocks-catalog.jpg` shows how each renders. Treat them as starting points, not fixed sets: pick, recolor, resize and combine what the story needs. For something not in the list (forest, castle, classroom, beach), write a new builder at the same detail level, with textured materials, several layers and small details, and add it to `blocks.py`.
 
-Every stage ends on something the user can look at. Report at the script, at the cast sheet, and at the first cut, not at the end.
+## Pipeline, with a stop at each checkpoint
+
+1. **Script.** Write `naskah.txt` (see `examples/eraser/naskah.txt`, `templates/script-master.md` for tags; ignore its "do not resolve" advice). Deliver it. STOP: user sends the voice MP3.
+2. **Listen.** `scripts/transcribe.py voice.mp3 seg.json`. Correct seg.json text to match the script (ASR mishears names). `scripts/srt.py seg.json teks_layar.srt`.
+3. **Music.** Write `cues.json` from the seg.json times (one section per mood), then `scripts/music.py cues.json voice.mp3 audio.mp3`. Deliver audio.
+4. **Preview.** New project folder: `cast.json`, `episode.py`; `scripts/make_textures.py cast.json tex`; copy `scripts/engine.py` in. Render key shots with `SHOTS=1,4,7 PW=540 CPU=1 SP=36 blender -b --python-exit-code 1 -P episode.py -- cek` (split into calls under 5 minutes), tile into one labelled PNG, LOOK at it, fix, deliver. STOP: wait for approval.
+5. **Package.** Check every shot (`-- cek`, low SP), look at the sheet, then `scripts/pack.py <project> out.zip`. Deliver the zip.
+
+## Writing episode.py
+
+Copy `examples/eraser/episode.py` and change the cast, shot functions and SHOTS table (start, end, function, args; contiguous, ending at audio length). Each shot function builds its set once and returns `anim(t)`. `engine.py` gives: `char`, `W` (boxed word), `lockbar`, `pop`, `burst`/`sparks`, `bob`, `swing`, `arm`, `push`, `look`, `city`, `tree`, `bench`, `crown`, `sky`, `light`. Add new props or sets as functions rather than editing old ones. A new setting that is not a city needs its own builder.
+
+Common traps: white word boxes with strong emission become unreadable; front buildings taller than about 12 units hide the sky; keep word boxes inside the frame width.
+
+## Be honest about
+
+- Characters are built to R6 proportions, not imported catalog assets. For real assets the user exports the rig from Studio as .obj (see references).
+- The preview is Cycles; the .bat default is EEVEE and can look a bit different (option 4 is Cycles).
+- Blender on the build machine may be older than 5.2, so the .bat and EEVEE path are untested there. Ask for the error text if it fails.
+- You cannot listen to the music.
+
+The sections below are background from the original skill. Where they conflict with the defaults above (interview, paid-voice routes, unresolved endings), the defaults win.
 
 ## Look: the part generators get wrong
 
@@ -122,6 +138,8 @@ $FF -y -i cut.mp4 -vf "ass=cap.ass" -c:v libx264 -crf 18 cut_cap.mp4
 
 - `SKILL.md` this file: run order, routes, delivery spec.
 - `README.md` install and first-run checklist for a fresh agent.
+- `references/style-guide.md` plus `references/style-approved.jpg`: the look the user signed off on, as a pass or fail checklist.
+- `references/blocks-catalog.jpg` how each block in `templates/blocks.py` renders.
 - `references/interview.md` the six questions and what each answer changes.
 - `references/video-deconstruction.md` genre DNA measured from four real references, per-video story engine and caption style, sampling and transcription recipes.
 - `references/set-building.md` real asset sourcing, the five pass building ladder, PBR texture library rules, lighting and shadows, seven set gates.
@@ -132,6 +150,17 @@ $FF -y -i cut.mp4 -vf "ass=cap.ass" -c:v libx264 -crf 18 cut_cap.mp4
 - `templates/script-master.md` script skeleton, worked example, caption segmentation, what to avoid.
 - `templates/script-example.md` the worked script as plain narration lines, renderable as-is.
 - `templates/example-board.json` finished 12 shot board for the example script.
+- `templates/blocks.py` one short builder per element: building, textures, tree, bench, car and lamp, characters, word boxes, crown.
+- `examples/eraser/` one complete approved episode: `naskah.txt`, `cues.json`, `cast.json`, `episode.py`, `teks_layar.srt`. Copy `episode.py` for a new episode.
+- `scripts/engine.py` the Blender helper library behind `episode.py`: `char`, `W`, `lockbar`, `pop`, `burst`, `city`, `tree`, `bench`, `crown`, `sky`, `light`, `setup_render`, `run`.
+- `scripts/make_textures.py` `cast.json` to face and cloth PNGs in `tex/`.
+- `scripts/transcribe.py` voice MP3 to `seg.json`, offline, sherpa-onnx whisper small.en.
+- `scripts/srt.py` `seg.json` to 1 to 3 word subtitles.
+- `scripts/music.py` `cues.json` plus voice to a mixed, ducked `audio.mp3` around -14 LUFS.
+- `scripts/pack.py` bundle a project into a Windows render zip with `RENDER.bat`.
 - `scripts/new_project.py` scaffold a project folder.
 - `scripts/tts.py` render narration with the chosen backend, tag stripping, retries.
 - `scripts/captions.py` cue JSON to burned ASS captions, per-series colour, safe-area margin.
+- `assets/RENDER.bat` Windows menu: 1 check stills, 2 360p test, 3 1080p EEVEE, 4 1080p Cycles.
+- `assets/BACA_DULU.txt` the plain three step readme that ships in the render zip.
+- `chat-edition/` prompt-only variant for models without tools.

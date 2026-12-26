@@ -1,0 +1,44 @@
+{
+ "eyes": {
+  "f": "6b3a1e",
+  "v": "2a6fc4"
+ },
+ "cloth": {
+  "me": [
+   "hoodie",
+   "6f7a8c"
+  ],
+  "van": [
+   "royal",
+   "a81526"
+  ],
+  "mom": [
+   "apron",
+   "e2a96b"
+  ],
+  "guard": [
+   "armor",
+   "262833"
+  ],
+  "c1": [
+   "jacket",
+   "2f78b7"
+  ],
+  "c2": [
+   "stripes",
+   "d9662f"
+  ],
+  "c3": [
+   "jacket",
+   "3f8f57"
+  ],
+  "c4": [
+   "stripes",
+   "8a4fb0"
+  ],
+  "c5": [
+   "hoodie",
+   "c94a63"
+  ]
+ }
+}

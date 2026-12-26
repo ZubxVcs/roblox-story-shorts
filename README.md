@@ -1,127 +1,131 @@
-# Roblox Story Shorts
+# roblox-story-shorts
 
-**Direct, voice and deliver Roblox-style 9:16 story shorts from a single skill file.**
+A skill package for making Roblox-style 3D story shorts, vertical 1080x1920, 2 to 3 minutes, in the "In this town..." genre. Drop the folder into an agent's skills directory and it runs cold: script, voice timing, original music, burned captions, Blender scenes, and a Windows render zip.
 
-The "In this town..." genre: blocky Roblox avatars, one narrator, one impossible rule per sentence, word-by-word captions, 2 to 3 minutes of vertical video. This repo is the production method, packaged so an AI agent can run it end to end and so a plain chat model can drive the text half of it.
+Current version: **2.0.0**, rebuilt from a full production run of the episode in `examples/eraser/`.
 
-Two editions, one method:
+## What is new in 2.0
 
-| Edition | Runs in | Gives you |
-|---|---|---|
-| **Terminal** (root of this repo) | Claude Code, Codex CLI, Antigravity, Gemini CLI, Cursor, OpenCode, Hermes | Script, shot board, cast files, narration audio, burned captions, render settings, delivery file |
-| **Chat** (`chat-edition/`) | Claude in a browser, Gemini, ChatGPT, anything without tools | Script, shot board, per-shot image prompts, voice-ready narration, caption cues, assembly steps |
+- `scripts/engine.py`: the Blender library the approved episode was built with. Characters with expression decals and patterned clothes, brick and texture materials, a dense two layer city, word boxes with frames and lock bars, trees, benches, lamps, cars, crown, skylight presets, particles, camera, and the shot runner. The old advice was "read how, then model it"; now the code is in the box.
+- `examples/eraser/`: the whole working episode, `naskah.txt`, `cues.json`, `cast.json`, `episode.py`, `teks_layar.srt`. A new episode is a copy of `episode.py` with a new cast and new shot functions.
+- `templates/blocks.py` plus `references/blocks-catalog.jpg`: one builder per element, and a sheet showing how each one renders.
+- `references/style-guide.md` plus `references/style-approved.jpg`: the look the user signed off on, as a pass or fail checklist next to a six panel render.
+- `scripts/make_textures.py`: face and cloth PNGs from `cast.json`, no hand painting.
+- `scripts/transcribe.py`: offline voice to `seg.json` with sherpa-onnx whisper small.en, then `scripts/srt.py` cuts it into 1 to 3 word subtitles.
+- `scripts/music.py`: original score from `cues.json`, ducked under the voice, about -14 LUFS.
+- `scripts/pack.py`: one command turns a project into a render zip with `RENDER.bat` and `BACA_DULU.txt` inside.
+- `assets/RENDER.bat`: Windows menu, 1 check stills, 2 360p test, 3 1080p EEVEE, 4 1080p Cycles.
 
-## Demo
+## What is in the box
 
-![Reference look](docs/demo/01-reference-look.jpg)
+```
+roblox-story-shorts/
+  SKILL.md                     run order, checkpoints, style gates, pitfalls
+  README.md                    this file
+  references/
+    style-guide.md             pass or fail list before any preview is sent
+    style-approved.jpg         six panel render the look was approved at
+    blocks-catalog.jpg         how each element in blocks.py renders
+    interview.md               six questions, what each answer changes
+    video-deconstruction.md    genre DNA from four real reference shorts
+    set-building.md            assets, five pass building detail, textures, shadows
+    blender-route.md           cast schema, rigs, EEVEE render, Roblox FBX limits
+    roblox-studio-route.md     Studio MCP server, Moon Animator, Luau cutscene, OBS
+    tts-backends.md            ElevenLabs vs Google vs edge-tts
+    sources.md                 every claim with a checked link
+  examples/eraser/             one complete episode that rendered and was approved
+  templates/
+    script-master.md           script skeleton and worked example
+    script-example.md          the example as plain narration lines
+    example-board.json         12 shot board for that example
+    blocks.py                  one short builder per element
+  scripts/
+    engine.py                  Blender helper library
+    make_textures.py           cast.json to tex/
+    transcribe.py              voice to seg.json, offline
+    srt.py                     seg.json to short subtitles
+    music.py                   cues.json to score, mixed under voice
+    pack.py                    project to Windows render zip
+    new_project.py             scaffold
+    tts.py                     narration, three backends
+    captions.py                cue JSON to burned ASS captions
+  assets/
+    RENDER.bat                 Windows render menu
+    BACA_DULU.txt              plain instructions shipped in the zip
+  chat-edition/                prompt only edition for models without tools
+```
 
-The target look: blocky Roblox avatars, custom low-poly monsters, detailed towns, cold night grade, warm window glow. Frames sampled from a reference short in the genre, used here as the style benchmark the skill is written against.
+## Requirements
 
-![Yellow caption variant](docs/demo/02-reference-look-yellow-captions.jpg)
+- Python 3.10+, with `pillow` and `numpy` for the texture and music scripts.
+- `ffmpeg` with libass, for captions and audio mixing.
+- Blender 4.x or 5.x for `engine.py` and the renders. The Windows machine used for the approval run had an RTX 3050 4 GB and Blender 5.2.
+- Optional: `ELEVENLABS_API_KEY` or `GOOGLE_API_KEY` for the paid voice backends, `edge-tts` for the free draft voice.
+- `sherpa-onnx` for `transcribe.py`. The script installs it and downloads the whisper small.en model on first run.
 
-The caption colour is a per-series choice, and it is the fastest way for a channel to look like four different channels. White reads on bright sets, yellow on dark ones. This frame also shows the third story engine: the flaw, where a creature always gets one thing wrong.
+## The pipeline
 
-![Caption burn, real output](docs/demo/03-caption-burn-real-output.jpg)
+1. Script. Write `naskah.txt`. Stop, the user records or generates the voice MP3.
+2. Listen. `python3 scripts/transcribe.py voice.mp3 seg.json`, fix names in the text, `python3 scripts/srt.py seg.json teks_layar.srt`.
+3. Music. Write `cues.json` from the segment times, `python3 scripts/music.py cues.json voice.mp3 audio.mp3`.
+4. Preview. New project folder with `cast.json`, `episode.py`, `tex/`, and `engine.py`. Render key shots, tile them into one labelled sheet, compare against `references/style-guide.md`, fix, deliver. Stop, wait for approval.
+5. Package. `python3 scripts/pack.py <project> out.zip`, send the zip, the user runs `RENDER.bat` on the Windows machine.
 
-Real output, not a mock: a 1080x1920 frame with the caption track burned in by `scripts/captions.py` and ffmpeg, using Archivo Black, a 6 px black stroke and a 420 px bottom margin so the platform UI never covers the text. The white cue is the reference short's own caption and the yellow cue is ours, both visible because the test ran over reference footage.
-
-## What it actually solves
-
-Most generator-made shorts fail in three specific ways. This repo is written against each one:
-
-- **"Looks like Roblox" instead of Roblox.** The cast is a real R6 or R15 rig with catalog accessories imported by asset id. No blocky approximations built from primitives.
-- **Flat-colour boxes instead of buildings.** Buildings are built in five passes: mass, articulation (recessed windows, frames, sills, lintels, door frame, threshold, roof overhang, cornice, plinth, steps), silhouette breakers, real PBR surfaces, and life (lit interiors behind glass, lamps, bins, bicycles, cracks, puddles).
-- **No texture, no shadow.** A CC0 PBR library at one texel density, shared across the series, and every light that should cast a shadow does. Detail is invisible without light that separates planes.
-
-Plus the parts that decide whether it feels produced: the script formula measured from four real shorts, the ElevenLabs audio tag system with a tag budget instead of tag spam, and caption cues cut on the stressed word.
-
-## Quick start
+## Running the checked example locally
 
 ```bash
-# 1. install the caption font once
-curl -sL -o ~/.fonts/ArchivoBlack-Regular.ttf \
-  https://raw.githubusercontent.com/google/fonts/main/ofl/archivoblack/ArchivoBlack-Regular.ttf
-fc-cache -f
-
-# 2. scaffold a project
-python3 scripts/new_project.py ~/projects/ep01 --title "ep01 the bell"
-
-# 3. write the script (templates/script-master.md), then the board (templates/example-board.json)
-
-# 4. draft narration free, no key needed
-python3 scripts/tts.py --backend edge-tts --script script.md --out audio/vo/ep01.mp3
-
-# 5. burn the captions
-python3 scripts/captions.py board/cues.json out/cap.ass --color white
-ffmpeg -y -i cut.mp4 -vf "ass=cap.ass" -c:v libx264 -crf 18 out.mp4
+python3 scripts/make_textures.py examples/eraser/cast.json tex
+python3 scripts/music.py examples/eraser/cues.json voice.mp3 audio.mp3
+python3 scripts/pack.py examples/eraser out.zip
 ```
 
-Then follow `SKILL.md`: interview, script, board, cast, blockout, set build, voice, animate, captions, QA. Ten stages, each one ends on something you can look at.
+## Cap and delivery
 
-## Layout
+A finished file is 1080x1920 H.264 High, yuv420p, 24 or 60 fps, AAC 128k, `moov` before `mdat`, captions burned in, audio around -14 LUFS, and readable with the sound off. Captions stay out of the bottom 320 px and the right edge.
 
-```
-SKILL.md                     the run order, routes, delivery spec, pitfalls
-README.md                    this file
-references/
-  interview.md               six questions to ask before building anything
-  video-deconstruction.md    genre DNA measured from four real shorts
-  set-building.md            real assets, five-pass building detail, PBR textures, shadows
-  blender-route.md           cast schema, rigs, EEVEE render, Roblox FBX and R15 limits
-  roblox-studio-route.md     Studio MCP server, Moon Animator, Luau cutscene, OBS capture
-  tts-backends.md            ElevenLabs vs Google vs edge-tts, tags, costs, loudness
-  sources.md                 every claim with a status-checked link
-templates/
-  script-master.md           script skeleton, worked example, tag budget, caption rules
-  script-example.md          the worked script as plain narration lines, renderable as-is
-  example-board.json         finished 12-shot board for that script
-scripts/
-  new_project.py             scaffold a project folder
-  tts.py                     three voice backends, tag stripping, retries, dialogue mode
-  captions.py                cue JSON to burned ASS captions
-chat-edition/
-  SKILL.md                   self-contained, no tools needed
-  starter-prompt.md          paste-ready opener, Indonesian and English
-docs/demo/                   the images above
-```
+## Install
 
-## Install as an agent skill
-
-```bash
-git clone https://github.com/ZubxVcs/roblox-story-shorts.git ~/.claude/skills/roblox-story-shorts
-# or ~/.hermes/skills/roblox-story-shorts, or wherever your agent reads skills
-```
-
-The chat edition is a single file. Paste `chat-edition/SKILL.md` into the chat or into project instructions, then paste `chat-edition/starter-prompt.md` to begin.
-
-## Downloads
-
-Zipped, hosted on the author's own domain:
-
-- Terminal edition: https://files.firjatu.my.id/roblox-story-shorts-terminal-v1.4.zip
-- Chat edition: https://files.firjatu.my.id/roblox-story-shorts-chat-v1.0.zip
+1. Copy the folder into a skills directory, for example `~/.hermes/skills/roblox-story-shorts/` or `~/.claude/skills/`.
+2. Install the caption font once:
+   ```bash
+   curl -sL -o ~/.fonts/ArchivoBlack-Regular.ttf \
+     https://raw.githubusercontent.com/google/fonts/main/ofl/archivoblack/ArchivoBlack-Regular.ttf
+   fc-cache -f
+   ```
+3. Check the tools: `python3 --version` (3.10 or newer), `ffmpeg -version` (needs libass), `pip install pillow numpy`, `pip install edge-tts` only for the free draft voice.
+4. Optional keys for the paid voices: `ELEVENLABS_API_KEY`, `GOOGLE_API_KEY`.
 
 ## What is verified, and what is not
 
-Verified on a real box:
+Verified on the Linux build machine (2 cores, no GPU, no Blender):
 
-- `scripts/tts.py --backend edge-tts` rendered a 149 word script to 52.4 s of mono 24 kHz MP3, read back clean by ffprobe.
-- `scripts/captions.py` plus ffmpeg burned captions onto a 1080x1920 frame (the demo image above), inside the safe area.
-- Delivery settings produced H.264 High, yuv420p, 1080x1920, AAC 128k 44.1 kHz stereo with `moov` before `mdat`.
-- `scripts/new_project.py` scaffolds every folder and file listed in `references/blender-route.md`.
-- The ElevenLabs text-to-dialogue request shape reaches the API (answered 401 with a deliberately invalid key, which means the URL and payload were accepted).
-- Every link in `references/sources.md` was status-checked.
+- Every script compiles under Python 3.14.
+- `make_textures.py` on `examples/eraser/cast.json` writes 21 PNGs (12 faces, 9 cloth).
+- `music.py` on `examples/eraser/cues.json` with a 132.5 s voice track finished in 45 s, output measured -14.2 LUFS.
+- `srt.py` turns a segment file into 1 to 3 word cues.
+- `pack.py` built a 22 scene zip with `RENDER.bat`, `engine.py`, `episode.py`, `cast.json`, `audio.mp3`, `teks_layar.srt` and `tex/`.
 
-Not verified here:
+Not verified on this machine:
 
-- ElevenLabs and Google TTS were never rendered with a real key on this machine. The code follows the documented request shapes and fails loudly instead of writing silence.
-- No 3D render exists yet: the authoring box has 2 cores, no GPU and no Blender. Rendering is meant to run on a GPU machine or in Studio.
-- The reference videos belong to their creators. They are quoted here as style benchmarks only.
+- `engine.py`, `RENDER.bat` and the Blender 5.2 EEVEE and Cycles presets: no GPU and no Blender on the server. The approval run happened on the Windows laptop; treat Blender versions below 5.2 as untested.
+- Characters are built to R6 proportions from `engine.py`, not imported catalog meshes. If you need real catalog accessories, export the rig from Studio as described in `references/blender-route.md`.
+- `music.py` output was measured, not listened to.
 
-## Credits
+## What changed in 1.3
 
-Style benchmarked from four public Roblox story channels on TikTok: @noobertrants, @yougplat, @jexario, @leostoryvault. Method borrows shape from Roblox's own Creator Hub docs (Studio MCP server, character bodies, export limits, lighting) and from open kits by aaksa, Harishisonline, yuzhang-zhong, MintCodes, EL4CTEO and Repex13. Texture libraries: Poly Haven and ambientCG, both CC0. Font: Archivo Black, SIL Open Font License.
+- New `references/set-building.md`: asset sourcing rules, the five pass building detail ladder, PBR texture library layout and texel density rules, lighting and shadow checklist, seven set gates.
+- Cast now requires a real R6/R15 rig and catalog accessory asset ids; `cast.json` and the scaffold carry `rig`, `rig_source` and `accessories`.
+- `scripts/new_project.py` also creates `assets/textures/`, `assets/models/` and `assets/catalog.json`.
+- Studio route gained an Assets section (Toolbox, SurfaceAppearance, materials) and explicit shadow rules.
+- Blender route: raytracing and ambient occlusion on, hands back to `set-building.md` for the set.
 
-## License
+## Two things this package refuses to pretend
 
-MIT. See `LICENSE`.
+- Rendering does not happen on a 2 core, 2 GB box with no GPU. Send the render to a machine with a GPU (Blender EEVEE) or to Studio plus OBS capture.
+- Emotion tags only work on ElevenLabs. Google takes a style prompt, edge-tts takes nothing, and `tts.py` strips the tags so a script never reads an instruction out loud.
+
+## Credits and sources
+
+The pipeline borrows shape from four public Roblox story channels (TikTok: @noobertrants, @yougplat, @jexario, @leostoryvault) and from open kits: Roblox's Studio MCP server docs, `aaksa/robloxanimax`, `Harishisonline/rblx-animates-skill`, `yuzhang-zhong/roblox-style-video`, `EL4CTEO/blender-skills`. Every link is listed with its HTTP status in `references/sources.md`.
+
+MIT, see LICENSE.

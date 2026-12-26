@@ -1,0 +1,6 @@
+1. Extract semua isi zip ke satu folder, misalnya D:\eraser
+2. Klik dua kali RENDER.bat
+3. Pilih 1 dulu (cek gambar). Kalau aman, pilih 2, lalu 3.
+
+Render yang terhenti bisa dilanjut: jalankan lagi dengan pilihan yang sama.
+Kalau episode.py diubah, hapus dulu folder frames_... supaya dirender ulang.
