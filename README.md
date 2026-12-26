@@ -103,6 +103,7 @@ Verified on the Linux build machine (2 cores, no GPU, no Blender):
 - `make_textures.py` on `examples/eraser/cast.json` writes 21 PNGs (12 faces, 9 cloth).
 - `music.py` on `examples/eraser/cues.json` with a 132.5 s voice track finished in 45 s, output measured -14.2 LUFS.
 - `srt.py` turns a segment file into 1 to 3 word cues.
+- `transcribe.py` on a 10.5 s English voice clip: whisper small.en int8 loaded and returned 3 correct segments with timings in 87 s on 2 cores. The first run downloads a 610 MB model archive (about 1.4 GB unpacked) into the working directory, so run it from a folder with enough disk.
 - `pack.py` built a 22 scene zip with `RENDER.bat`, `engine.py`, `episode.py`, `cast.json`, `audio.mp3`, `teks_layar.srt` and `tex/`.
 
 Not verified on this machine:

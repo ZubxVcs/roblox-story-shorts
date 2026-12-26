@@ -9,9 +9,10 @@ N='sherpa-onnx-whisper-small.en'
 if not os.path.isdir(N):
     urllib.request.urlretrieve(f'https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/{N}.tar.bz2','m.tar.bz2')
     tarfile.open('m.tar.bz2').extractall()
+    os.remove('m.tar.bz2')
 subprocess.run(['ffmpeg','-v','error','-y','-i',sys.argv[1],'-ar','16000','-ac','1','v16.wav'],check=True)
 p=f'{N}/small.en-'
-r=sherpa_onnx.OfflineRecognizer.from_whisper(encoder=p+'encoder.int8.onnx',decoder=p+'decoder.int8.onnx',tokens=p+'tokens.txt')
+r=sherpa_onnx.OfflineRecognizer.from_whisper(encoder=p+'encoder.int8.onnx',decoder=p+'decoder.int8.onnx',tokens=p+'tokens.txt',num_threads=2)
 w=wave.open('v16.wav');a=np.frombuffer(w.readframes(w.getnframes()),np.int16).astype(np.float32)/32768;T=len(a)/16000
 o=subprocess.run(['ffmpeg','-i','v16.wav','-af','silencedetect=n=-35dB:d=0.3','-f','null','-'],capture_output=True,text=True).stderr
 ss=[float(x) for x in re.findall(r'silence_start: ([\d.]+)',o)];se=[float(x) for x in re.findall(r'silence_end: ([\d.]+)',o)]
