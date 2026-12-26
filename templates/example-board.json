@@ -1,0 +1,115 @@
+{
+  "episode": "ep01 the bell",
+  "narrator": "narrator",
+  "notes": "One row per narrated sentence. size and move must not repeat between neighbours. An insert at least every third shot.",
+  "shots": [
+    {
+      "id": "s01",
+      "vo": "In this town, the bell rings at seven and everybody stops walking.",
+      "size": "extreme wide",
+      "move": "static, slight handheld drift",
+      "action": "water tower over the rooftops at dusk, whole street frozen mid step",
+      "caption": ["in this town", "the bell rings", "at seven"],
+      "sfx": "wind, one distant ring"
+    },
+    {
+      "id": "s02",
+      "vo": "Not the church bell. The one in the water tower.",
+      "size": "close up",
+      "move": "slow tilt up the tower legs",
+      "action": "rusted ladder, no rope visible, camera keeps climbing past where the rope should be",
+      "caption": ["not the church bell", "the one in the water tower"],
+      "sfx": "metal creak"
+    },
+    {
+      "id": "s03",
+      "vo": "My grandmother says it started the year the mine closed.",
+      "size": "medium",
+      "move": "static",
+      "action": "grandmother at the kitchen table, hands around a cup, not looking up",
+      "caption": ["my grandmother says", "it started", "the year the mine closed"],
+      "sfx": "clock, cup on saucer"
+    },
+    {
+      "id": "s04",
+      "vo": "Forty-one rings the year my uncle left. Forty-one was his age.",
+      "size": "insert",
+      "move": "static macro",
+      "action": "newspaper clipping on the table, a face circled in pencil, headline about the mine",
+      "caption": ["forty-one rings", "the year my uncle left", "forty-one", "was his age"],
+      "sfx": "paper shift"
+    },
+    {
+      "id": "s05",
+      "vo": "Nobody talks about it at breakfast.",
+      "size": "wide",
+      "move": "slow push in",
+      "action": "family at a table, four plates, nobody meeting anyone's eyes",
+      "caption": ["nobody talks about it", "at breakfast"],
+      "sfx": "cutlery, room tone"
+    },
+    {
+      "id": "s06",
+      "vo": "Last Tuesday I was late. I was on the bridge when it started.",
+      "size": "medium wide",
+      "move": "tracks behind the narrator walking",
+      "action": "narrator alone on the bridge, street lights already on, everyone else indoors",
+      "caption": ["last tuesday", "i was late", "on the bridge"],
+      "sfx": "footsteps, first ring"
+    },
+    {
+      "id": "s07",
+      "vo": "I counted with it because counting is what you do when you are scared.",
+      "size": "close up",
+      "move": "static, shallow focus",
+      "action": "narrator's face, lips moving, eyes on the tower off frame",
+      "caption": ["i counted with it", "counting is what you do", "when you are scared"],
+      "sfx": "rings, breath"
+    },
+    {
+      "id": "s08",
+      "vo": "Forty-two.",
+      "size": "extreme close up",
+      "move": "static",
+      "action": "narrator's eye, one ring reflected in it",
+      "caption": ["forty-two"],
+      "sfx": "single ring, then silence"
+    },
+    {
+      "id": "s09",
+      "vo": "I am fifteen. My father is forty-two.",
+      "size": "medium",
+      "move": "slow dolly back",
+      "action": "narrator standing still on the bridge, the town behind going dark window by window",
+      "caption": ["i am fifteen", "my father", "is forty-two"],
+      "sfx": "room tone drops out"
+    },
+    {
+      "id": "s10",
+      "vo": "I ran home and he was standing in the kitchen with his back to me.",
+      "size": "over the shoulder",
+      "move": "handheld, urgent",
+      "action": "father at the counter, hand on the door handle, narrator framed past his shoulder",
+      "caption": ["i ran home", "he was standing", "with his back to me"],
+      "sfx": "door, footsteps, breath"
+    },
+    {
+      "id": "s11",
+      "vo": "He did not turn around when I said his name.",
+      "size": "close up",
+      "move": "static",
+      "action": "the hand on the handle, knuckles pale, not moving",
+      "caption": ["he did not turn around", "when i said his name"],
+      "sfx": "silence, one ring far off"
+    },
+    {
+      "id": "s12",
+      "vo": "The bell was still going.",
+      "size": "extreme wide",
+      "move": "static, cut to black on the last ring",
+      "action": "the tower against a black sky, the town below with one kitchen light on",
+      "caption": ["the bell", "was still going"],
+      "sfx": "ring, cut to silence"
+    }
+  ]
+}
