@@ -4,7 +4,7 @@ description: Make Roblox-style 3D story shorts in 9:16 end to end, from a one-li
 license: MIT
 metadata:
   author: Karl (workflow update from a full production run)
-  version: "2.0.0"
+  version: "2.1.0"
 ---
 
 # Roblox story shorts (9:16)
@@ -28,15 +28,55 @@ Read `references/style-guide.md` and view `references/style-approved.jpg` before
 
 ## Building blocks
 
-`templates/blocks.py` has one short example per element (building, textures, tree, bench, car and lamp, characters, word boxes, crown); `references/blocks-catalog.jpg` shows how each renders. Treat them as starting points, not fixed sets: pick, recolor, resize and combine what the story needs. For something not in the list (forest, castle, classroom, beach), write a new builder at the same detail level, with textured materials, several layers and small details, and add it to `blocks.py`.
+`templates/blocks.py` has one short example per element (building, textures, tree, bench, car and lamp, characters, word boxes, crown) plus four set builders: `rumah_dalam` (house interior), `rumah_luar` (house exterior with yard and fence), `drumband` (marching band), `pasar` (market street). `references/blocks-catalog.jpg` shows how the element ones render; the set builders are newer and not in the catalog image yet. Treat them as starting points, not fixed sets: pick, recolor, resize and combine what the story needs. For something not in the list (forest, castle, classroom, beach), write a new builder at the same detail level, with textured materials, several layers and small details, and add it to `blocks.py`.
+
+## Scene variety (the #1 complaint, do not skip)
+
+The failure mode of a lazy episode is every shot being the same plaza with the camera sliding left and right. It reads as one static set with a pan, not a story. Rules:
+
+- Every episode uses at least 3 DIFFERENT locations. Example arc: street/plaza -> house interior -> house exterior -> market/street again. The example board in `templates/example-board.json` alternates tower, kitchen, bridge, kitchen, tower.
+- Each shot function builds its own set at the top (`city(...)`, `rumah_dalam()`, `pasar()`, ...). `run()` already clears the scene between shots, so a shot that calls no set builder shows an empty void. Never let two neighbouring shots share the same set unless the story genuinely stays in one place.
+- Cut between locations, do not pan across them. A location change is a hard cut: new shot function, new set, new camera position. Panning left-right within one set is allowed as camera movement inside a shot, not as a substitute for scene changes.
+- When the user hands you a reference video or image, read it for its location list and cut rhythm first (which places it visits, how often it cuts), then mirror that in the shot board before writing any geometry.
+- In the preview sheet, the shots you pick with `SHOTS=` must cover every location in the episode, so the variety is visible before the full render.
 
 ## Pipeline, with a stop at each checkpoint
 
 1. **Script.** Write `naskah.txt` (see `examples/eraser/naskah.txt`, `templates/script-master.md` for tags; ignore its "do not resolve" advice). Deliver it. STOP: user sends the voice MP3.
 2. **Listen.** `scripts/transcribe.py voice.mp3 seg.json`. Correct seg.json text to match the script (ASR mishears names). `scripts/srt.py seg.json teks_layar.srt`.
 3. **Music.** Write `cues.json` from the seg.json times (one section per mood), then `scripts/music.py cues.json voice.mp3 audio.mp3`. Deliver audio.
-4. **Preview.** New project folder: `cast.json`, `episode.py`; `scripts/make_textures.py cast.json tex`; copy `scripts/engine.py` in. Render key shots with `SHOTS=1,4,7 PW=540 CPU=1 SP=36 blender -b --python-exit-code 1 -P episode.py -- cek` (split into calls under 5 minutes), tile into one labelled PNG, LOOK at it, fix, deliver. STOP: wait for approval.
+4. **Preview.** New project folder: `cast.json`, `episode.py`; `scripts/make_textures.py cast.json tex`; copy `scripts/engine.py` in. Render key shots, picking at least one shot per location so the variety shows, with `SHOTS=1,4,7 PW=540 CPU=1 SP=36 blender -b --python-exit-code 1 -P episode.py -- cek` (split into calls under 5 minutes), tile into one labelled PNG, LOOK at it, fix, deliver. STOP: wait for approval.
 5. **Package.** Check every shot (`-- cek`, low SP), look at the sheet, then `scripts/pack.py <project> out.zip`. Deliver the zip.
+
+## Running the scripts on the Linux box (no GPU, no Blender)
+
+Use the bundled interpreter that already has `pillow` and `numpy`, and put ffmpeg on PATH:
+
+```bash
+export PATH=$HOME/.hermes/tools/ffmpeg-9.0.1-linux-x64/bin:$PATH
+PY=$HOME/.hermes/tools/python-3.14.9+20261021-linux-x64/bin/python3
+```
+
+Smoke test that proves the non-Blender half of any package update before you report it as working:
+
+```bash
+$PY scripts/make_textures.py examples/eraser/cast.json tex   # expect 21 PNGs (12 faces, 9 cloth)
+$PY scripts/srt.py seg.json out.srt                          # expect 1 to 3 word cues
+$PY scripts/music.py examples/eraser/cues.json voice.mp3 audio.mp3   # then measure, see below
+$PY scripts/pack.py examples/eraser out.zip                  # expect zip with RENDER.bat + engine.py + tex/
+ffmpeg -hide_banner -i audio.mp3 -af ebur128=peak=true -f null - 2>&1 | grep -E "I:|Peak:"
+```
+
+`music.py` needs a voice track of matching length; a `-f lavfi -i sine=...:duration=N` file is enough to test mixing and ducking, and the integrated loudness should land near -14 LUFS.
+
+`engine.py`, `episode.py` and `RENDER.bat` cannot be exercised here: there is no Blender and no GPU on the server. Say that plainly instead of implying the render path was tested.
+
+### transcribe.py on a 2 core box
+
+- First run downloads a 610 MB model archive and unpacks about 1.4 GB. Run it inside `~/.hermes/cache/scratch`, never `/tmp`: `/tmp` is a small tmpfs and the extraction dies with `Disk quota exceeded`, leaving a truncated `.onnx` that later fails as `Protobuf parsing failed`. Delete the model folder and extract again, do not debug the model.
+- The model folder `sherpa-onnx-whisper-small.en/` must sit in the working directory; when it exists the script skips the download entirely.
+- Expect roughly 8x slower than realtime on 2 cores (a 10.5 s clip took about 87 s). Run it in the background with notify, not in a 60 s foreground call.
+- Whisper int8 with `num_threads=2` is the right trade here; fp32 weights are 3x bigger and slower with no practical gain for short narration.
 
 ## Writing episode.py
 
@@ -120,6 +160,7 @@ $FF -y -i cut.mp4 -vf "ass=cap.ass" -c:v libx264 -crf 18 cut_cap.mp4
 
 ## Pitfalls
 
+- `transcribe.py` pulls a 610 MB whisper model archive (~1.4 GB unpacked) into the current directory on first run, so run it from a project folder on real disk with about 2 GB free: it deletes the archive after extracting, but on a small tmpfs the extract aborts partway and the leftover half-model fails later with `File doesn't exist` or `Protobuf parsing failed`, so wipe the model dir and extract again rather than retrying. Budget roughly 90 s per 10 s of audio on 2 cores, and still fix names in `seg.json` by hand afterwards.
 - Word-level captions come from the script, not from ASR. ASR mangles names, and the caption is on screen for the whole shot.
 - Reference downloads are usually 1080p60 HEVC. Per-timestamp `-ss` seeks re-decode from the start and crawl on a weak box; sample with one sequential pass instead, see `references/video-deconstruction.md`.
 - Burn the captions in. Platform auto-captions ignore the styling and timing that make the format work.

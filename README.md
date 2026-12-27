@@ -2,7 +2,14 @@
 
 A skill package for making Roblox-style 3D story shorts, vertical 1080x1920, 2 to 3 minutes, in the "In this town..." genre. Drop the folder into an agent's skills directory and it runs cold: script, voice timing, original music, burned captions, Blender scenes, and a Windows render zip.
 
-Current version: **2.0.0**, rebuilt from a full production run of the episode in `examples/eraser/`.
+Current version: **2.1.0**, rebuilt from a full production run of the episode in `examples/eraser/`.
+
+## What is new in 2.1
+
+- Scene variety. The 2.0 engine had one set (`city`, the outdoor plaza), so every episode built from it was the same street with the camera panning left and right. `templates/blocks.py` now carries four set builders: `rumah_dalam` (house interior with table, sofa, TV, lamp, plant), `rumah_luar` (brick house facade, roof, door, windows, lawn, fence, trees), `drumband` (three rows of drummers, flag bearers, banner) and `pasar` (three market stalls with striped awnings, fruit, sellers and customers).
+- `SKILL.md` has a new mandatory Scene variety section: at least 3 different locations per episode, each shot builds its own set, location changes are hard cuts not pans, references are read for their location list first, and the preview sheet must cover every location.
+- `templates/example-board.json` gained a `location` field on every shot and the notes now require it.
+- The four new set builders have not been rendered on a machine with Blender yet; `references/blocks-catalog.jpg` still shows the 2.0 element blocks.
 
 ## What is new in 2.0
 
@@ -38,7 +45,7 @@ roblox-story-shorts/
     script-master.md           script skeleton and worked example
     script-example.md          the example as plain narration lines
     example-board.json         12 shot board for that example
-    blocks.py                  one short builder per element
+    blocks.py                  one short builder per element, plus four set builders
   scripts/
     engine.py                  Blender helper library
     make_textures.py           cast.json to tex/

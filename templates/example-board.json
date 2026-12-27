@@ -1,7 +1,7 @@
 {
   "episode": "ep01 the bell",
   "narrator": "narrator",
-  "notes": "One row per narrated sentence. size and move must not repeat between neighbours. An insert at least every third shot.",
+  "notes": "One row per narrated sentence. Every shot names its location; at least 3 different locations per episode; a location change is a hard cut, never a pan. size and move must not repeat between neighbours. An insert at least every third shot.",
   "shots": [
     {
       "id": "s01",
@@ -9,8 +9,13 @@
       "size": "extreme wide",
       "move": "static, slight handheld drift",
       "action": "water tower over the rooftops at dusk, whole street frozen mid step",
-      "caption": ["in this town", "the bell rings", "at seven"],
-      "sfx": "wind, one distant ring"
+      "caption": [
+        "in this town",
+        "the bell rings",
+        "at seven"
+      ],
+      "sfx": "wind, one distant ring",
+      "location": "street exterior at dusk"
     },
     {
       "id": "s02",
@@ -18,8 +23,12 @@
       "size": "close up",
       "move": "slow tilt up the tower legs",
       "action": "rusted ladder, no rope visible, camera keeps climbing past where the rope should be",
-      "caption": ["not the church bell", "the one in the water tower"],
-      "sfx": "metal creak"
+      "caption": [
+        "not the church bell",
+        "the one in the water tower"
+      ],
+      "sfx": "metal creak",
+      "location": "water tower exterior"
     },
     {
       "id": "s03",
@@ -27,8 +36,13 @@
       "size": "medium",
       "move": "static",
       "action": "grandmother at the kitchen table, hands around a cup, not looking up",
-      "caption": ["my grandmother says", "it started", "the year the mine closed"],
-      "sfx": "clock, cup on saucer"
+      "caption": [
+        "my grandmother says",
+        "it started",
+        "the year the mine closed"
+      ],
+      "sfx": "clock, cup on saucer",
+      "location": "house kitchen interior"
     },
     {
       "id": "s04",
@@ -36,8 +50,14 @@
       "size": "insert",
       "move": "static macro",
       "action": "newspaper clipping on the table, a face circled in pencil, headline about the mine",
-      "caption": ["forty-one rings", "the year my uncle left", "forty-one", "was his age"],
-      "sfx": "paper shift"
+      "caption": [
+        "forty-one rings",
+        "the year my uncle left",
+        "forty-one",
+        "was his age"
+      ],
+      "sfx": "paper shift",
+      "location": "house kitchen table insert"
     },
     {
       "id": "s05",
@@ -45,8 +65,12 @@
       "size": "wide",
       "move": "slow push in",
       "action": "family at a table, four plates, nobody meeting anyone's eyes",
-      "caption": ["nobody talks about it", "at breakfast"],
-      "sfx": "cutlery, room tone"
+      "caption": [
+        "nobody talks about it",
+        "at breakfast"
+      ],
+      "sfx": "cutlery, room tone",
+      "location": "house dining interior"
     },
     {
       "id": "s06",
@@ -54,8 +78,13 @@
       "size": "medium wide",
       "move": "tracks behind the narrator walking",
       "action": "narrator alone on the bridge, street lights already on, everyone else indoors",
-      "caption": ["last tuesday", "i was late", "on the bridge"],
-      "sfx": "footsteps, first ring"
+      "caption": [
+        "last tuesday",
+        "i was late",
+        "on the bridge"
+      ],
+      "sfx": "footsteps, first ring",
+      "location": "bridge exterior at night"
     },
     {
       "id": "s07",
@@ -63,8 +92,13 @@
       "size": "close up",
       "move": "static, shallow focus",
       "action": "narrator's face, lips moving, eyes on the tower off frame",
-      "caption": ["i counted with it", "counting is what you do", "when you are scared"],
-      "sfx": "rings, breath"
+      "caption": [
+        "i counted with it",
+        "counting is what you do",
+        "when you are scared"
+      ],
+      "sfx": "rings, breath",
+      "location": "bridge close up"
     },
     {
       "id": "s08",
@@ -72,8 +106,11 @@
       "size": "extreme close up",
       "move": "static",
       "action": "narrator's eye, one ring reflected in it",
-      "caption": ["forty-two"],
-      "sfx": "single ring, then silence"
+      "caption": [
+        "forty-two"
+      ],
+      "sfx": "single ring, then silence",
+      "location": "bridge extreme close up"
     },
     {
       "id": "s09",
@@ -81,8 +118,13 @@
       "size": "medium",
       "move": "slow dolly back",
       "action": "narrator standing still on the bridge, the town behind going dark window by window",
-      "caption": ["i am fifteen", "my father", "is forty-two"],
-      "sfx": "room tone drops out"
+      "caption": [
+        "i am fifteen",
+        "my father",
+        "is forty-two"
+      ],
+      "sfx": "room tone drops out",
+      "location": "bridge exterior wide"
     },
     {
       "id": "s10",
@@ -90,8 +132,13 @@
       "size": "over the shoulder",
       "move": "handheld, urgent",
       "action": "father at the counter, hand on the door handle, narrator framed past his shoulder",
-      "caption": ["i ran home", "he was standing", "with his back to me"],
-      "sfx": "door, footsteps, breath"
+      "caption": [
+        "i ran home",
+        "he was standing",
+        "with his back to me"
+      ],
+      "sfx": "door, footsteps, breath",
+      "location": "house kitchen doorway"
     },
     {
       "id": "s11",
@@ -99,8 +146,12 @@
       "size": "close up",
       "move": "static",
       "action": "the hand on the handle, knuckles pale, not moving",
-      "caption": ["he did not turn around", "when i said his name"],
-      "sfx": "silence, one ring far off"
+      "caption": [
+        "he did not turn around",
+        "when i said his name"
+      ],
+      "sfx": "silence, one ring far off",
+      "location": "house kitchen door handle insert"
     },
     {
       "id": "s12",
@@ -108,8 +159,12 @@
       "size": "extreme wide",
       "move": "static, cut to black on the last ring",
       "action": "the tower against a black sky, the town below with one kitchen light on",
-      "caption": ["the bell", "was still going"],
-      "sfx": "ring, cut to silence"
+      "caption": [
+        "the bell",
+        "was still going"
+      ],
+      "sfx": "ring, cut to silence",
+      "location": "water tower exterior at night"
     }
   ]
 }
