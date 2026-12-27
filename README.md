@@ -2,7 +2,12 @@
 
 A skill package for making Roblox-style 3D story shorts, vertical 1080x1920, 2 to 3 minutes, in the "In this town..." genre. Drop the folder into an agent's skills directory and it runs cold: script, voice timing, original music, burned captions, Blender scenes, and a Windows render zip.
 
-Current version: **2.3.0**, rebuilt from a full production run of the episode in `examples/eraser/`.
+Current version: **2.4.0**, rebuilt from a full production run of the episode in `examples/eraser/`.
+
+## What is new in 2.4
+
+- `PROMPT.md`: the paste-in build prompt, Indonesian and English. It carries the hard rules (1.5 to 2.5 s per shot, 60 to 80 shots for 2 minutes, 4+ locations with 2 to 4 angles each, an insert or wide establishing shot every 3rd or 4th row, no repeated size or move, sets to call, snow helpers, captions), the work order with checkpoints, the failure list from the old episodes, and a pre-delivery checklist.
+- `SKILL.md` points a new episode at `PROMPT.md` first.
 
 ## What is new in 2.3
 

@@ -17,7 +17,7 @@ What holds across all four:
 | Sets | Custom towns, farmhouses, bedrooms, theme-park exteriors; detailed props, warm window glow against cold night skies |
 | Camera | Staged, no gameplay POV: low-angle monster shots, MCU reactions straight to lens, wide establishing shots, prop inserts, dutch tilt for dread |
 | Text | One to three words at a time, bold sans with a black stroke, centred in the lower third; the colour varies per series, the stroke never does |
-| Cut | A new shot every 1 to 2 s, one shot per narrated sentence |
+| Cut | A new shot every 1 to 2 s; one sentence spans 1 to 3 shots, so the picture changes mid-line |
 | Audio | Single narrator, close mic, no music under the first line, low bed later |
 
 Style is set per series, not per shot: one caption colour, one palette, one lens, one light mood. Choosing a new caption colour mid-series is the fastest way to make an episode look like a different channel.
@@ -40,6 +40,24 @@ Rules that hold for scripts: no adjectives doing the work of facts, no dialogue,
 
 A fourth engine, for the non-horror variant: an ordinary time stamp ("12:00 AM, bedroom") turns into an impossible object, and the last shot moves the cast into a place with different physics. Same sentence rhythm, no threat until the portal opens.
 
+
+## Measuring cut rhythm with ffmpeg
+
+Numbers beat impressions: run scene detection and read the shot-length distribution before trusting a reference's pacing.
+
+```bash
+FF=/home/karl/.hermes/tools/ffmpeg-9.0.1-linux-x64/bin/ffmpeg
+# timestamps of every cut (threshold 0.35 suits fast-cut shorts)
+$FF -hide_banner -i ref.mp4 -vf "select='gt(scene,0.35)',metadata=print:file=cuts.txt" -an -f null -
+grep -c pts_time cuts.txt          # cut count
+grep -o 'pts_time:[0-9.]*' cuts.txt | cut -d: -f2 | sort -n   # then diff neighbours in python for median/mean/p75
+# one thumbnail per cut, tiled 20 to a sheet, for a vision pass over locations and shot types
+$FF -hide_banner -loglevel error -i ref.mp4 -vf "select='gt(scene,0.35)',scale=200:356,tile=5x4" -fps_mode vfr sheet_%02d.jpg
+```
+
+- ffmpeg 9 dropped `-vsync`; use `-fps_mode vfr`, otherwise the tiling command errors out.
+- 8 minutes of 720p yields 275 cuts and 14 sheets; look at 4 or 5 sheets spread across the video, not all of them, to list the locations and insert props.
+- Quote the median and the share of shots under 2 s, not the mean alone: a handful of 4 s shots skews the mean.
 
 ## Sampling a reference video on a weak box
 

@@ -4,12 +4,14 @@ description: Make Roblox-style 3D story shorts in 9:16 end to end, from a one-li
 license: MIT
 metadata:
   author: Karl (workflow update from a full production run)
-  version: "2.3.0"
+  version: "2.4.0"
 ---
 
 # Roblox story shorts (9:16)
 
 The user says an idea; you run the pipeline below without re-interviewing. Talk to the user in their language (casual Indonesian if that is what they write).
+
+If you are starting a new episode, read `PROMPT.md` first: it is the short version of this skill with the rhythm numbers, the set list and the checkpoints.
 
 ## Defaults (already decided, do not ask again)
 
@@ -46,6 +48,7 @@ The failure mode of a lazy episode is every shot being the same plaza with the c
 Karl's reference: tiktok `@nitestrs`, 480 s, 275 cuts at scene threshold 0.35. Median shot 1.58 s, mean 1.74 s, p75 2.07 s, longest 4.4 s. Half a second to two seconds is the whole trick: the picture changes before a viewer can get bored with a set. Rules:
 
 - Target 1.5 to 2.5 s per shot, never past 4 s for a talking shot. A 2 minute episode is therefore 60 to 80 shots, a 3 minute one 90 to 120. The old 22-shot episode is why it felt static.
+- To time a tight board, reuse the caption SRT already in the project: accumulate its cues until the row reaches 1.5 to 2.2 s, at most 3 cues per row. On `examples/eraser` the 140 cues collapse to 68 rows with a 1.63 s median; then fill `location`, `set`, `size` and `action` by hand from the story beats.
 - Do not block it as one shot per sentence. One sentence gets 1 to 3 shots; cut on a word, on a detail, on a reaction.
 - For every location build 2 to 4 angles: a wide establishing shot, a medium, a close-up, and a prop insert. Same set builder, different `cam(...)` or `look(...)`.
 - Every 3rd or 4th shot is an insert of a prop (bowl, clipboard, book, TV, note, clock, window) or a wide establishing shot. This is what makes the whole thing feel broad.
@@ -217,6 +220,7 @@ This catches syntax slips and argument-shape mistakes, such as a dropped paren o
 
 - `SKILL.md` this file: run order, routes, delivery spec.
 - `README.md` install and first-run checklist for a fresh agent.
+- `PROMPT.md` the paste-in build prompt (Indonesian and English) with the hard rules, the work order and the pre-delivery checklist.
 - `references/style-guide.md` plus `references/style-approved.jpg`: the look the user signed off on, as a pass or fail checklist.
 - `references/blocks-catalog.jpg` how each block in `templates/blocks.py` renders.
 - `references/interview.md` the six questions and what each answer changes.
@@ -237,6 +241,7 @@ This catches syntax slips and argument-shape mistakes, such as a dropped paren o
 - `scripts/srt.py` `seg.json` to 1 to 3 word subtitles.
 - `scripts/music.py` `cues.json` plus voice to a mixed, ducked `audio.mp3` around -14 LUFS.
 - `scripts/pack.py` bundle a project into a Windows render zip with `RENDER.bat`.
+- `scripts/check_blocks.py` runs every builder in `templates/blocks.py` against stubbed engine functions and fails on an argument-shape slip in about a second, no Blender needed. Run it after any edit to `blocks.py`; a clean run still leaves the builder visually unrendered.
 - `scripts/new_project.py` scaffold a project folder.
 - `scripts/tts.py` render narration with the chosen backend, tag stripping, retries.
 - `scripts/captions.py` cue JSON to burned ASS captions, per-series colour, safe-area margin.
