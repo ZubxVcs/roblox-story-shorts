@@ -1,7 +1,7 @@
 {
   "episode": "ep01 the bell",
   "narrator": "narrator",
-  "notes": "One row per narrated sentence. Every shot names its location; at least 3 different locations per episode; a location change is a hard cut, never a pan. size and move must not repeat between neighbours. An insert at least every third shot.",
+  "notes": "One row per shot. Every shot names its location; at least 4 different locations per episode; a location change is a hard cut, never a pan. Average 1.5 to 2.5 s per shot: split each narration sentence into 1 to 3 shots. Every 3rd or 4th row is a prop insert or a wide establishing shot. size and move must not repeat between neighbours.",
   "shots": [
     {
       "id": "s01",

@@ -4,7 +4,7 @@ description: Make Roblox-style 3D story shorts in 9:16 end to end, from a one-li
 license: MIT
 metadata:
   author: Karl (workflow update from a full production run)
-  version: "2.1.0"
+  version: "2.2.0"
 ---
 
 # Roblox story shorts (9:16)
@@ -28,17 +28,42 @@ Read `references/style-guide.md` and view `references/style-approved.jpg` before
 
 ## Building blocks
 
-`templates/blocks.py` has one short example per element (building, textures, tree, bench, car and lamp, characters, word boxes, crown) plus four set builders: `rumah_dalam` (house interior), `rumah_luar` (house exterior with yard and fence), `drumband` (marching band), `pasar` (market street). `references/blocks-catalog.jpg` shows how the element ones render; the set builders are newer and not in the catalog image yet. Treat them as starting points, not fixed sets: pick, recolor, resize and combine what the story needs. For something not in the list (forest, castle, classroom, beach), write a new builder at the same detail level, with textured materials, several layers and small details, and add it to `blocks.py`.
+`templates/blocks.py` has one short example per element (building, textures, tree, bench, car and lamp, characters, word boxes, crown) plus set builders: `rumah_dalam` (house interior), `rumah_luar` (house exterior with yard and fence), `drumband` (marching band), `pasar` (market street), `kamar_tidur` (bedroom with bed, quilt, snowy window, lamp), `dapur` (kitchen with stove, pot, bowls, fridge), `jalan_salju` (snowy street with row houses, lamps, red banners), `kandang` (barn with hay and a `kuda` horse), and insert props `sup` (soup bowl), `papan` (clipboard), `buku` (story book), `tv` (CRT). `engine.py` also has `snow(n)` and `snow_at(sp,t)` for falling snow. `references/blocks-catalog.jpg` shows how the element ones render; the set builders are newer and not in the catalog image yet. Treat them as starting points, not fixed sets: pick, recolor, resize and combine what the story needs. For something not in the list (forest, castle, classroom, beach), write a new builder at the same detail level, with textured materials, several layers and small details, and add it to `blocks.py`.
 
 ## Scene variety (the #1 complaint, do not skip)
 
 The failure mode of a lazy episode is every shot being the same plaza with the camera sliding left and right. It reads as one static set with a pan, not a story. Rules:
 
-- Every episode uses at least 3 DIFFERENT locations. Example arc: street/plaza -> house interior -> house exterior -> market/street again. The example board in `templates/example-board.json` alternates tower, kitchen, bridge, kitchen, tower.
+- Every episode uses at least 4 DIFFERENT locations, each shot from a different angle of them. Example arc: snowy street -> kitchen -> bedroom -> barn -> back to the street. The example board in `templates/example-board.json` alternates tower, kitchen, bridge, kitchen, tower.
 - Each shot function builds its own set at the top (`city(...)`, `rumah_dalam()`, `pasar()`, ...). `run()` already clears the scene between shots, so a shot that calls no set builder shows an empty void. Never let two neighbouring shots share the same set unless the story genuinely stays in one place.
 - Cut between locations, do not pan across them. A location change is a hard cut: new shot function, new set, new camera position. Panning left-right within one set is allowed as camera movement inside a shot, not as a substitute for scene changes.
 - When the user hands you a reference video or image, read it for its location list and cut rhythm first (which places it visits, how often it cuts), then mirror that in the shot board before writing any geometry.
 - In the preview sheet, the shots you pick with `SHOTS=` must cover every location in the episode, so the variety is visible before the full render.
+
+## Shot rhythm (measured from the reference the user wants us to match)
+
+Karl's reference: tiktok `@nitestrs`, 480 s, 275 cuts at scene threshold 0.35. Median shot 1.58 s, mean 1.74 s, p75 2.07 s, longest 4.4 s. Half a second to two seconds is the whole trick: the picture changes before a viewer can get bored with a set. Rules:
+
+- Target 1.5 to 2.5 s per shot, never past 4 s for a talking shot. A 2 minute episode is therefore 60 to 80 shots, a 3 minute one 90 to 120. The old 22-shot episode is why it felt static.
+- Do not block it as one shot per sentence. One sentence gets 1 to 3 shots; cut on a word, on a detail, on a reaction.
+- For every location build 2 to 4 angles: a wide establishing shot, a medium, a close-up, and a prop insert. Same set builder, different `cam(...)` or `look(...)`.
+- Every 3rd or 4th shot is an insert of a prop (bowl, clipboard, book, TV, note, clock, window) or a wide establishing shot. This is what makes the whole thing feel broad.
+- Move between locations constantly: the reference visits a snowy street, a bakery kitchen, a hallway, two bedrooms, a barn and a doctor's exam in eight minutes, and cuts back and forth between them inside a single scene.
+- Snow or any weather is cheap depth: `fl=snow(90)` outside the shot function, then `snow_at(fl,t)` inside `a(t)`.
+
+A short shot function doing one location, one angle:
+
+```python
+def dapur_wide(d):
+    dapur(); fl=snow(70)
+    def a(t):
+        snow_at(fl,t); push(t,d,(0,-8,3.0),(0,2.4,2.0),.05)
+    return a
+def dapur_sup(d):        # insert, same location family
+    sup()
+    def a(t): push(t,d,(0,-3.4,1.9),(0,0,.6),.08)
+    return a
+```
 
 ## Pipeline, with a stop at each checkpoint
 
@@ -175,6 +200,18 @@ $FF -y -i cut.mp4 -vf "ass=cap.ass" -c:v libx264 -crf 18 cut_cap.mp4
 - Never promise emotion tags on Google or edge-tts. They get stripped; use the style prompt on Google and a better take on edge-tts.
 - Cite sources with a working URL when asked, and check the status code first. `blender.org/download` answers 403 to curl (bot block) while `docs.blender.org` answers 200.
 
+## Testing a new set builder without Blender
+
+The server has no Blender, so `templates/blocks.py` cannot be rendered there. Run a new builder once against a stub engine before shipping it, to catch what would otherwise only surface as a failed render on the laptop:
+
+1. Read `templates/blocks.py`, cut everything from the `BLOCKS=` line onwards (that tail drives `bpy`), and `exec` the rest in a namespace that provides `math`, `random` and stub versions of the engine functions the builders call (`mat`, `brickmat`, `box`, `prim`, `char`, `text`, `tree`, `lamp`, `cam`, `light`, `day`, `bunting`, `empty`).
+2. Copy the real signatures from `scripts/engine.py` into the stubs. `char(x,y,z=0,face=0,tx='c1',pants='2a3148',hair='4a2b18',mood='happy',arms=(0,0),kneel=False,s=1,extra=(),who='f',shoe='e8e8ee')`, `prim(kind,loc,m,scale=(1,1,1),parent=None,rot=(0,0,0),seg=24)`, `box(loc,size,m,bev=.05,parent=None,rot=(0,0,0))`, `light(kind,energy,color,loc=(0,0,10),rot=(0,0,0),size=4)`, `cam(pos,target,lens,focus,fstop=.35)`. Same shape as the real engine is the point: a builder that passes the stubs is wired correctly.
+3. Assert inside the stubs: `loc`/`size`/`rot` are 3-number tuples, sizes positive, `prim` kind in `cyl, ball, cone, taper`, `char` mood in the engine's moods (`happy, joy, sad, scared, smug, angry`), `mat`/`brickmat` colours 6 hex chars, `light` kind in `SUN, AREA, POINT, SPOT`, `text` gets a string.
+4. Call each new builder and print the call counts. A real set builder makes tens of `box`/`prim`/`mat` calls across several layers; a handful means it is still a blockout.
+5. Finish with `python -m py_compile templates/blocks.py` for anything the stub run did not reach.
+
+This catches syntax slips and argument-shape mistakes, such as a dropped paren or a 4-tuple where the engine expects a 3-tuple, in seconds. It proves nothing about lighting, framing or texture look, so keep telling the user a new builder is unrendered until a Blender pass runs on his laptop.
+
 ## Files in this package
 
 - `SKILL.md` this file: run order, routes, delivery spec.
@@ -191,7 +228,7 @@ $FF -y -i cut.mp4 -vf "ass=cap.ass" -c:v libx264 -crf 18 cut_cap.mp4
 - `templates/script-master.md` script skeleton, worked example, caption segmentation, what to avoid.
 - `templates/script-example.md` the worked script as plain narration lines, renderable as-is.
 - `templates/example-board.json` finished 12 shot board for the example script.
-- `templates/blocks.py` one short builder per element: building, textures, tree, bench, car and lamp, characters, word boxes, crown.
+- `templates/blocks.py` one short builder per element: building, textures, tree, bench, car and lamp, characters, word boxes, crown; plus the set builders `rumah_dalam`, `rumah_luar`, `drumband`, `pasar`.
 - `examples/eraser/` one complete approved episode: `naskah.txt`, `cues.json`, `cast.json`, `episode.py`, `teks_layar.srt`. Copy `episode.py` for a new episode.
 - `scripts/engine.py` the Blender helper library behind `episode.py`: `char`, `W`, `lockbar`, `pop`, `burst`, `city`, `tree`, `bench`, `crown`, `sky`, `light`, `setup_render`, `run`.
 - `scripts/make_textures.py` `cast.json` to face and cloth PNGs in `tex/`.
@@ -205,3 +242,13 @@ $FF -y -i cut.mp4 -vf "ass=cap.ass" -c:v libx264 -crf 18 cut_cap.mp4
 - `assets/RENDER.bat` Windows menu: 1 check stills, 2 360p test, 3 1080p EEVEE, 4 1080p Cycles.
 - `assets/BACA_DULU.txt` the plain three step readme that ships in the render zip.
 - `chat-edition/` prompt-only variant for models without tools.
+
+## Keeping the installed skill and the distributable in sync
+
+Two copies exist: the installed skill (`~/.hermes/skills/roblox-story-shorts`) and the public repo (`~/homelab/roblox-story-shorts`, GitHub `ZubxVcs/roblox-story-shorts`). Edits must land in both.
+
+1. Copy the changed files across (`skill_view` only shows the installed side; the repo side is plain files).
+2. `git add -A`, commit with the version bump, `git push origin main`, confirm `git rev-parse HEAD origin/main` match.
+3. Rebuild the download zip with Python `zipfile` (the box has no `zip` binary), walking the repo but skipping `.git` and `__pycache__`; never ship `__pycache__` left behind by `py_compile`.
+4. Put the zip in `~/homelab/files/` (served at `https://files.firjatu.my.id/`), add the new row at the top of `~/homelab/files/index.html`, and move the old version under `Versi lama`.
+5. Cloudflare caches zip responses for 4 hours (`max-age=14400`): the plain URL keeps serving the old bytes. Link it with `?v=2` in the index and in chat, or bump the filename, then verify with `curl -sI` that `content-length` matches the local file.

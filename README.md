@@ -2,7 +2,16 @@
 
 A skill package for making Roblox-style 3D story shorts, vertical 1080x1920, 2 to 3 minutes, in the "In this town..." genre. Drop the folder into an agent's skills directory and it runs cold: script, voice timing, original music, burned captions, Blender scenes, and a Windows render zip.
 
-Current version: **2.1.0**, rebuilt from a full production run of the episode in `examples/eraser/`.
+Current version: **2.2.0**, rebuilt from a full production run of the episode in `examples/eraser/`.
+
+## What is new in 2.2
+
+- Shot rhythm taken from Karl's reference (`@nitestrs`, 480 s, 275 cuts): median shot 1.58 s, mean 1.74 s, longest 4.4 s. `SKILL.md` now asks for 1.5 to 2.5 s per shot, 60 to 80 shots for a 2 minute episode, 1 to 3 shots per narration sentence, 2 to 4 angles per location, and a prop insert or wide establishing shot every 3rd or 4th shot.
+- Weather and winter sets: `kamar_tidur` (bedroom with quilt, snowy window, lamp), `dapur` (kitchen with stove, pot, bowls, fridge), `jalan_salju` (snowy street with row houses, lamps, red banners, snow piles), `kandang` (barn with hay, lantern and a horse), plus `kuda` (blocky horse).
+- Insert props: `sup` (soup bowl), `papan` (clipboard), `buku` (story book), `tv` (CRT).
+- `engine.py` gained `snow(n)` and `snow_at(sp, t)` for falling snow.
+- `references/video-deconstruction.md` now documents the nitestrs reference in numbers.
+- Scene variety minimum raised from 3 to 4 different locations per episode.
 
 ## What is new in 2.1
 

@@ -67,3 +67,24 @@ If the model answers 503 on load spikes, retry with `gemini/gemini-3.5-flash-lit
 ## Caption look
 
 Bold sans, white fill, 2 to 4 px black stroke, no box, no shadow blur, centred in the lower third above the platform UI. Present 1 to 3 words per cue, roughly in time with the voice, and let the last word of a sentence hold a beat longer than the others.
+
+
+## Reference: `@nitestrs`, the long-form snowy town law short (8 minutes)
+
+Measured with ffmpeg scene detection (`select=gt(scene,0.35)`), 480 s, 275 cuts.
+
+| Metric | Value |
+|---|---|
+| Median shot | 1.58 s |
+| Mean shot | 1.74 s |
+| 75th percentile | 2.07 s |
+| Longest shot | 4.4 s |
+| Shots under 2 s | 176 of 275 |
+
+Premise shape: "One sneeze and the whole town works for you, and your mom has to sit by your bed all day. It's the law." A made-up town law stated flat, then the narrator explains the price of using it, then the twist is a small object (a clipboard, a note, a bowl) that changes the meaning.
+
+Locations visited inside 8 minutes, each with its own palette: snowy street with row houses and red banners, `COBBLE ST. KITCHEN` brick storefront and delivery hatch, bakery kitchen with range hood and soup pot, hallway with green front door, two bedrooms (blue plaid quilts), a barn with a blocky horse, a doctor's exam corner. Cut back and forth between the street and the bedroom every few seconds.
+
+Shot types in the mix: wide establishing shot, medium, close-up reaction, over-the-shoulder, and prop inserts (soup bowl with a star crouton, clipboard form `SICK DAYS`, pinned note `SOUP IN THE POT. WEAR THE HAT`, book `BEDTIME STORIES`, a bread slice, a CRT TV).
+
+Captions: single lowercase words, yellow fill, thick black outline, lower third. One or two words per shot, timed to a syllable.

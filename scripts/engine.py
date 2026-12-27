@@ -352,6 +352,15 @@ def burst(sp,c,t,at,spread=2.2,life=1.4):
     for o,v,r in sp:
         u=t-at;on=0<=u<life;o.hide_render=not on
         if on: o.location=Vector(c)+v*spread*ease(u/.7)+Vector((0,0,-2.5*u*u));o.rotation_euler=(u*5*r,u*3,r*6)
+def snow(n=90,seed=1):
+    rnd=random.Random(seed);out=[]
+    for i in range(n):
+        o=box((0,0,-9),(.07,.07,.07),mat('ffffff',2.5),0)
+        out.append((o,rnd.uniform(-9,9),rnd.uniform(-7,8),rnd.uniform(8,14),rnd.uniform(.6,1.5)))
+    return out
+def snow_at(sp,t):
+    for o,x,y,z0,spd in sp:
+        z=z0-(t*spd)%(z0+2.5);o.location=(x,y,z);o.hide_render=False
 def kneelers(spec):
     out=[]
     for x,y,f,tx in spec:
