@@ -221,7 +221,36 @@ def tv():  # insert: TV tabung CRT
     prim('cyl',(1.15,0,1.15),mat('c9c2b6',0,.4),(.08,.08,.05),rot=(math.pi/2,0,0),seg=14)
     cam((0,-4.6,2.0),(0,0,1.0),48,(0,0,1.0))
 
-BLOCKS=(gedung,tekstur,pohon,bangku,jalanan,karakter,kotak_kata,mahkota,rumah_dalam,rumah_luar,drumband,pasar,kamar_tidur,dapur,jalan_salju,kandang,kuda,sup,papan,buku,tv)
+def halaman_sekolah():  # halaman sekolah: gedung bata + papan nama, tiang bendera, pagar, pohon, bangku
+    wall=brickmat('c9b79a','b8a68a','efe6d6',1,.8,.32); trim=mat('efe6d6',0,.7)
+    box((0,0,-.55),(70,70,1),mat('8f8a84',0,.85,0,.8,5,.25),0)
+    box((0,-7,-.02),(70,30,.1),mat('9aa08a',0,.8,0,.6,4,.25),0)
+    box((0,5,3.2),(16,7,6.4),wall,.06); box((0,5,6.6),(16.6,7.6,.5),trim,.08)
+    box((0,1.4,4.2),(5.4,.2,1.1),mat('1f2233',0,.4),.06); text('SCHOOL',(0,1.24,4.2),mat('ffd23f',.8),.62,.04)
+    for dx in (-5.6,5.6):
+        box((dx,1.4,1.6),(2.0,.2,3.2),mat('6b4a2a',0,.5),.06)
+        for i in range(3):
+            for j in range(2): box((dx-.6+i*.6,1.28,1.1+j*1.2),(.85,.1,1.0),mat('4a7aa3',0,.1,.6),0)
+    prim('cyl',(-8.6,-2.4,4.2),mat('c9ced6',0,.4,.8),(.09,.09,8.4),seg=10); prim('ball',(-8.6,-2.4,8.5),mat('ffd23f',.6,.2),(.2,.2,.2))
+    box((-6.4,-2.4,6.2),(2.2,.05,1.4),mat('c22a3a',.4),0)
+    for side in (-1,1):
+        for i in range(12): prim('cyl',(side*(6.4+i*1.5),-5.6,.5),mat('3a3f47',0,.4,.6),(.05,.05,1),seg=6)
+        box((side*14,-5.6,.9),(15,.1,.1),mat('3a3f47',0,.4,.6),0)
+    tree(-13,3,1.0,7); tree(13.4,2.6,.9,9); bench(0,-3.2)
+    for bx in (-4.5,4.5): box((bx,-3.6,1.0),(1.5,.5,.5),mat('9a5a2c',0,.6),.08)
+    day(); cam((0,-19,5.0),(0,2,3.6),40,(0,2,3.6))
+def papan_tulis():  # insert: papan tulis hijau dengan kapur dan tulisan
+    box((0,0,-.1),(7,7,.2),mat('8a5a2c',0,.6,0,.5,3,.3),0)
+    box((0,0,1.7),(4.6,.3,2.6),mat('8a5a2c',0,.6),.06)
+    box((0,-.18,1.7),(4.2,.08,2.2),mat('2f4f3a',0,.85,0,.4,5,.2),0)
+    text('KING',(0,-.24,2.1),mat('ffffff',1.2),.5,.03)
+    box((.9,.05,.55),(.3,.1,.1),mat('ffffff',0,.7),.02,None,(0,0,.4))
+    box((-1.1,-.05,.55),(.26,.09,.09),mat('ffffff',0,.7),.02,None,(0,0,-.3))
+    box((.2,-.3,.56),(.5,.06,.04),mat('e8e2d8',0,.8),0)
+    light('AREA',240,(1,.95,.85),(0,-1.6,3.2),(.85,0,0),3)
+    cam((0,-4.8,2.2),(0,0,1.7),46,(0,0,1.7))
+
+BLOCKS=(gedung,tekstur,pohon,bangku,jalanan,karakter,kotak_kata,mahkota,rumah_dalam,rumah_luar,drumband,pasar,kamar_tidur,dapur,jalan_salju,kandang,kuda,sup,papan,buku,tv,halaman_sekolah,papan_tulis)
 tex,out=sys.argv[sys.argv.index('--')+1:]
 engine.D=os.path.join(os.path.abspath(tex),'')
 for i,fn in enumerate(BLOCKS):

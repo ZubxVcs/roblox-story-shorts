@@ -2,7 +2,13 @@
 
 A skill package for making Roblox-style 3D story shorts, vertical 1080x1920, 2 to 3 minutes, in the "In this town..." genre. Drop the folder into an agent's skills directory and it runs cold: script, voice timing, original music, burned captions, Blender scenes, and a Windows render zip.
 
-Current version: **2.2.0**, rebuilt from a full production run of the episode in `examples/eraser/`.
+Current version: **2.3.0**, rebuilt from a full production run of the episode in `examples/eraser/`.
+
+## What is new in 2.3
+
+- Tight shot board for the eraser episode: 68 shots over 132.5 s, median 1.63 s, each row with `location`, the builder `set` to call, `size`, `move` and `action`. Lives in `templates/example-board.json` and `examples/eraser/board.json`.
+- Two more set builders: `halaman_sekolah` (schoolyard with a SCHOOL sign, flagpole, fence, bench, trees) and `papan_tulis` (chalkboard insert with chalk).
+- The board is the reference shape for new episodes: 1 to 3 shots per narration sentence, 4+ locations, prop insert or wide establishing shot every 3rd or 4th row.
 
 ## What is new in 2.2
 

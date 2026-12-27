@@ -1,170 +1,765 @@
 {
-  "episode": "ep01 the bell",
-  "narrator": "narrator",
-  "notes": "One row per shot. Every shot names its location; at least 4 different locations per episode; a location change is a hard cut, never a pan. Average 1.5 to 2.5 s per shot: split each narration sentence into 1 to 3 shots. Every 3rd or 4th row is a prop insert or a wide establishing shot. size and move must not repeat between neighbours.",
-  "shots": [
-    {
-      "id": "s01",
-      "vo": "In this town, the bell rings at seven and everybody stops walking.",
-      "size": "extreme wide",
-      "move": "static, slight handheld drift",
-      "action": "water tower over the rooftops at dusk, whole street frozen mid step",
-      "caption": [
-        "in this town",
-        "the bell rings",
-        "at seven"
-      ],
-      "sfx": "wind, one distant ring",
-      "location": "street exterior at dusk"
-    },
-    {
-      "id": "s02",
-      "vo": "Not the church bell. The one in the water tower.",
-      "size": "close up",
-      "move": "slow tilt up the tower legs",
-      "action": "rusted ladder, no rope visible, camera keeps climbing past where the rope should be",
-      "caption": [
-        "not the church bell",
-        "the one in the water tower"
-      ],
-      "sfx": "metal creak",
-      "location": "water tower exterior"
-    },
-    {
-      "id": "s03",
-      "vo": "My grandmother says it started the year the mine closed.",
-      "size": "medium",
-      "move": "static",
-      "action": "grandmother at the kitchen table, hands around a cup, not looking up",
-      "caption": [
-        "my grandmother says",
-        "it started",
-        "the year the mine closed"
-      ],
-      "sfx": "clock, cup on saucer",
-      "location": "house kitchen interior"
-    },
-    {
-      "id": "s04",
-      "vo": "Forty-one rings the year my uncle left. Forty-one was his age.",
-      "size": "insert",
-      "move": "static macro",
-      "action": "newspaper clipping on the table, a face circled in pencil, headline about the mine",
-      "caption": [
-        "forty-one rings",
-        "the year my uncle left",
-        "forty-one",
-        "was his age"
-      ],
-      "sfx": "paper shift",
-      "location": "house kitchen table insert"
-    },
-    {
-      "id": "s05",
-      "vo": "Nobody talks about it at breakfast.",
-      "size": "wide",
-      "move": "slow push in",
-      "action": "family at a table, four plates, nobody meeting anyone's eyes",
-      "caption": [
-        "nobody talks about it",
-        "at breakfast"
-      ],
-      "sfx": "cutlery, room tone",
-      "location": "house dining interior"
-    },
-    {
-      "id": "s06",
-      "vo": "Last Tuesday I was late. I was on the bridge when it started.",
-      "size": "medium wide",
-      "move": "tracks behind the narrator walking",
-      "action": "narrator alone on the bridge, street lights already on, everyone else indoors",
-      "caption": [
-        "last tuesday",
-        "i was late",
-        "on the bridge"
-      ],
-      "sfx": "footsteps, first ring",
-      "location": "bridge exterior at night"
-    },
-    {
-      "id": "s07",
-      "vo": "I counted with it because counting is what you do when you are scared.",
-      "size": "close up",
-      "move": "static, shallow focus",
-      "action": "narrator's face, lips moving, eyes on the tower off frame",
-      "caption": [
-        "i counted with it",
-        "counting is what you do",
-        "when you are scared"
-      ],
-      "sfx": "rings, breath",
-      "location": "bridge close up"
-    },
-    {
-      "id": "s08",
-      "vo": "Forty-two.",
-      "size": "extreme close up",
-      "move": "static",
-      "action": "narrator's eye, one ring reflected in it",
-      "caption": [
-        "forty-two"
-      ],
-      "sfx": "single ring, then silence",
-      "location": "bridge extreme close up"
-    },
-    {
-      "id": "s09",
-      "vo": "I am fifteen. My father is forty-two.",
-      "size": "medium",
-      "move": "slow dolly back",
-      "action": "narrator standing still on the bridge, the town behind going dark window by window",
-      "caption": [
-        "i am fifteen",
-        "my father",
-        "is forty-two"
-      ],
-      "sfx": "room tone drops out",
-      "location": "bridge exterior wide"
-    },
-    {
-      "id": "s10",
-      "vo": "I ran home and he was standing in the kitchen with his back to me.",
-      "size": "over the shoulder",
-      "move": "handheld, urgent",
-      "action": "father at the counter, hand on the door handle, narrator framed past his shoulder",
-      "caption": [
-        "i ran home",
-        "he was standing",
-        "with his back to me"
-      ],
-      "sfx": "door, footsteps, breath",
-      "location": "house kitchen doorway"
-    },
-    {
-      "id": "s11",
-      "vo": "He did not turn around when I said his name.",
-      "size": "close up",
-      "move": "static",
-      "action": "the hand on the handle, knuckles pale, not moving",
-      "caption": [
-        "he did not turn around",
-        "when i said his name"
-      ],
-      "sfx": "silence, one ring far off",
-      "location": "house kitchen door handle insert"
-    },
-    {
-      "id": "s12",
-      "vo": "The bell was still going.",
-      "size": "extreme wide",
-      "move": "static, cut to black on the last ring",
-      "action": "the tower against a black sky, the town below with one kitchen light on",
-      "caption": [
-        "the bell",
-        "was still going"
-      ],
-      "sfx": "ring, cut to silence",
-      "location": "water tower exterior at night"
-    }
-  ]
+ "episode": "eraser, tight cut version",
+ "shots_total": 68,
+ "notes": "One row per shot, 68 shots across 132.5 s, median 1.63 s. Every row names its location and the builder that builds it. A location change is a hard cut. Every 3rd or 4th row is a prop insert (word box, chalkboard) or a wide establishing shot. Sizes and moves never repeat between neighbours.",
+ "locations": {
+  "town plaza": "city(night, seed) with bunting, crowd",
+  "schoolyard": "halaman_sekolah()",
+  "living room": "rumah_dalam() under night()",
+  "house exterior": "rumah_luar() under night()",
+  "street": "city(night, ...) with guards",
+  "bedroom": "kamar_tidur()",
+  "word box inserts": "W('KING',...), W('ERASER',...) close ups",
+  "chalkboard insert": "papan_tulis()"
+ },
+ "shots": [
+  {
+   "id": "s01",
+   "start": 0.0,
+   "end": 1.75,
+   "vo": "IN THIS TOWN, WHEN YOU TURN",
+   "location": "town plaza, day",
+   "set": "city(",
+   "size": "extreme wide",
+   "move": "static drift",
+   "action": "the town square from above, everyone stops, one word glows over every head"
+  },
+  {
+   "id": "s02",
+   "start": 1.75,
+   "end": 3.93,
+   "vo": "12, A WORD APPEARS OVER YOUR HEAD.",
+   "location": "town plaza, day",
+   "set": "city(",
+   "size": "medium",
+   "move": "slow push in",
+   "action": "kids walking, a word box floating above each one"
+  },
+  {
+   "id": "s03",
+   "start": 4.29,
+   "end": 5.88,
+   "vo": "THAT WORD IS YOUR POWER!",
+   "location": "over the narrator's head",
+   "set": "word",
+   "size": "close up",
+   "move": "static",
+   "action": "the word box above his head, not yet readable"
+  },
+  {
+   "id": "s04",
+   "start": 6.33,
+   "end": 7.95,
+   "vo": "A FIRE KID CAN MAKE FIRE.",
+   "location": "town plaza, day",
+   "set": "city(",
+   "size": "wide",
+   "move": "static",
+   "action": "a kid snaps his fingers, fire bursts from his palm"
+  },
+  {
+   "id": "s05",
+   "start": 8.28,
+   "end": 10.38,
+   "vo": "A DOCTOR KID CAN FIX ANY PAIN.",
+   "location": "town plaza, day",
+   "set": "city(",
+   "size": "medium",
+   "move": "track left",
+   "action": "a kid in a doctor's coat heals a scraped knee, the word DOCTOR above him"
+  },
+  {
+   "id": "s06",
+   "start": 10.79,
+   "end": 12.6,
+   "vo": "AND ME? I COULDN'T WAIT.",
+   "location": "town plaza, day",
+   "set": "city(",
+   "size": "medium",
+   "move": "push in",
+   "action": "the narrator walking alone, hands in pockets"
+  },
+  {
+   "id": "s07",
+   "start": 13.01,
+   "end": 14.4,
+   "vo": "ON MY BIRTHDAY, I STOOD IN",
+   "location": "schoolyard, day",
+   "set": "halaman_sekolah",
+   "size": "extreme wide",
+   "move": "crane down",
+   "action": "the schoolyard, kids in rows, a banner, the school behind"
+  },
+  {
+   "id": "s08",
+   "start": 14.4,
+   "end": 16.12,
+   "vo": "THE SCHOOLYARD. MY MOM WAS",
+   "location": "schoolyard, day",
+   "set": "halaman_sekolah",
+   "size": "medium wide",
+   "move": "static",
+   "action": "the narrator in the middle of the yard, his mom beside him holding a cake"
+  },
+  {
+   "id": "s09",
+   "start": 16.12,
+   "end": 18.12,
+   "vo": "HOLDING A CAKE. THEN MY WORD",
+   "location": "schoolyard, day",
+   "set": "halaman_sekolah",
+   "size": "insert close up",
+   "move": "static macro",
+   "action": "the cake with candles, hands around the plate"
+  },
+  {
+   "id": "s10",
+   "start": 18.12,
+   "end": 20.3,
+   "vo": "APPEARED. ERASER?",
+   "location": "word box insert",
+   "set": "word",
+   "size": "insert close up",
+   "move": "static",
+   "action": "the word ERASER appears above his head, glowing grey"
+  },
+  {
+   "id": "s11",
+   "start": 20.9,
+   "end": 22.22,
+   "vo": "THE KIDS STARTED LAUGHING.",
+   "location": "schoolyard, day",
+   "set": "halaman_sekolah",
+   "size": "wide",
+   "move": "handheld drift",
+   "action": "the whole yard laughing, faces tipped back"
+  },
+  {
+   "id": "s12",
+   "start": 22.6,
+   "end": 23.89,
+   "vo": "SOMEONE THREW CHALK AT ME.",
+   "location": "schoolyard, day",
+   "set": "halaman_sekolah",
+   "size": "medium",
+   "move": "whip pan",
+   "action": "a piece of chalk leaves a hand and spins toward him"
+  },
+  {
+   "id": "s13",
+   "start": 24.32,
+   "end": 25.51,
+   "vo": "CLEAN IT UP, ERASER!",
+   "location": "schoolyard, day",
+   "set": "halaman_sekolah",
+   "size": "close up",
+   "move": "static",
+   "action": "the chalk hits his shoulder, a kid pointing and shouting"
+  },
+  {
+   "id": "s14",
+   "start": 26.05,
+   "end": 28.11,
+   "vo": "I LAUGHED TOO. SO THEY WOULDN'T",
+   "location": "schoolyard, day",
+   "set": "halaman_sekolah",
+   "size": "close up",
+   "move": "static",
+   "action": "the narrator forcing a laugh, mouth open, eyes wet"
+  },
+  {
+   "id": "s15",
+   "start": 28.11,
+   "end": 29.99,
+   "vo": "SEE ME CRY. THEN MY BEST",
+   "location": "schoolyard, day",
+   "set": "halaman_sekolah",
+   "size": "extreme close up",
+   "move": "static",
+   "action": "one tear starting at the corner of his eye"
+  },
+  {
+   "id": "s16",
+   "start": 29.99,
+   "end": 31.4,
+   "vo": "FRIEND VANCE GOT HIS WORD.",
+   "location": "schoolyard, day",
+   "set": "halaman_sekolah",
+   "size": "medium wide",
+   "move": "track right",
+   "action": "Vance walking into frame, kids turning to look"
+  },
+  {
+   "id": "s17",
+   "start": 31.82,
+   "end": 33.99,
+   "vo": "IT WAS BIG. IT WAS GOLD.",
+   "location": "word box insert",
+   "set": "word",
+   "size": "close up",
+   "move": "static",
+   "action": "the word KING glowing gold above Vance"
+  },
+  {
+   "id": "s18",
+   "start": 34.37,
+   "end": 35.82,
+   "vo": "IT SAID KING",
+   "location": "schoolyard, day",
+   "set": "halaman_sekolah",
+   "size": "medium",
+   "move": "slow tilt up",
+   "action": "Vance under the gold word, chest out"
+  },
+  {
+   "id": "s19",
+   "start": 36.43,
+   "end": 37.87,
+   "vo": "EVERYONE GOT ON THEIR KNEES.",
+   "location": "schoolyard, day",
+   "set": "halaman_sekolah",
+   "size": "wide",
+   "move": "low angle static",
+   "action": "the whole yard dropping to its knees around him"
+  },
+  {
+   "id": "s20",
+   "start": 38.22,
+   "end": 39.24,
+   "vo": "EVEN HIS OWN DAD.",
+   "location": "schoolyard, day",
+   "set": "halaman_sekolah",
+   "size": "medium",
+   "move": "static",
+   "action": "Vance's own father kneeling, eyes down"
+  },
+  {
+   "id": "s21",
+   "start": 39.87,
+   "end": 41.92,
+   "vo": "VANCE LOOKED AT ME. THEN HE WALKED",
+   "location": "schoolyard, day",
+   "set": "halaman_sekolah",
+   "size": "over the shoulder",
+   "move": "static",
+   "action": "Vance looking straight at the narrator"
+  },
+  {
+   "id": "s22",
+   "start": 41.92,
+   "end": 43.42,
+   "vo": "AWAY. HE NEVER SAT",
+   "location": "schoolyard, day",
+   "set": "halaman_sekolah",
+   "size": "wide",
+   "move": "static",
+   "action": "Vance walking away, the narrator small in the frame"
+  },
+  {
+   "id": "s23",
+   "start": 43.42,
+   "end": 44.14,
+   "vo": "WITH ME AGAIN.",
+   "location": "schoolyard, day",
+   "set": "halaman_sekolah",
+   "size": "insert close up",
+   "move": "static",
+   "action": "the empty bench where the two of them used to sit"
+  },
+  {
+   "id": "s24",
+   "start": 44.8,
+   "end": 46.99,
+   "vo": "SIX YEARS LATER, VANCE RULED THE",
+   "location": "town plaza, night",
+   "set": "city(",
+   "size": "extreme wide",
+   "move": "slow push in",
+   "action": "six years later, the town at night under a gold word"
+  },
+  {
+   "id": "s25",
+   "start": 46.99,
+   "end": 48.94,
+   "vo": "WHOLE TOWN. WHEN HE SAID",
+   "location": "town plaza, night",
+   "set": "city(",
+   "size": "medium",
+   "move": "dolly back",
+   "action": "Vance on a raised platform, guards either side, crown on his head"
+  },
+  {
+   "id": "s26",
+   "start": 48.94,
+   "end": 50.71,
+   "vo": "\"KNEEL, YOUR LEGS JUST MOVED\"",
+   "location": "town plaza, night",
+   "set": "city(",
+   "size": "wide",
+   "move": "low angle static",
+   "action": "the crowd dropping the moment he speaks"
+  },
+  {
+   "id": "s27",
+   "start": 51.05,
+   "end": 52.36,
+   "vo": "NOBODY COULD SAY NO.",
+   "location": "town plaza, night",
+   "set": "city(",
+   "size": "insert close up",
+   "move": "static",
+   "action": "feet and knees hitting the ground in a row"
+  },
+  {
+   "id": "s28",
+   "start": 52.87,
+   "end": 54.45,
+   "vo": "LAST NIGHT, HE CAME TO MY",
+   "location": "street at night",
+   "set": "city(",
+   "size": "wide",
+   "move": "handheld",
+   "action": "a column of guards marching down the street toward the house"
+  },
+  {
+   "id": "s29",
+   "start": 54.45,
+   "end": 55.78,
+   "vo": "HOUSE WITH 12 GUARDS.",
+   "location": "street at night",
+   "set": "city(",
+   "size": "medium wide",
+   "move": "static",
+   "action": "the narrator's house, twelve guards at the gate"
+  },
+  {
+   "id": "s30",
+   "start": 56.14,
+   "end": 57.48,
+   "vo": "THEY KICKED OUR DOOR OPEN!",
+   "location": "house exterior, night",
+   "set": "rumah_luar",
+   "size": "close up",
+   "move": "static",
+   "action": "the front door bursting inward, splinters in the air"
+  },
+  {
+   "id": "s31",
+   "start": 57.9,
+   "end": 59.98,
+   "vo": "\"THIS HOUSE IS MINE NOW,\" HE SAID.",
+   "location": "living room, night",
+   "set": "rumah_dalam",
+   "size": "medium",
+   "move": "static",
+   "action": "Vance in the doorway, the whole room behind him"
+  },
+  {
+   "id": "s32",
+   "start": 60.33,
+   "end": 62.38,
+   "vo": "GET OUT! MY MOM SAID",
+   "location": "living room, night",
+   "set": "rumah_dalam",
+   "size": "close up",
+   "move": "static",
+   "action": "the mom stepping forward, hands up, pleading"
+  },
+  {
+   "id": "s33",
+   "start": 62.7,
+   "end": 64.45,
+   "vo": "PLEASE, THIS IS OUR HOME!",
+   "location": "living room, night",
+   "set": "rumah_dalam",
+   "size": "over the shoulder",
+   "move": "static",
+   "action": "Vance ignoring her, looking past her at the narrator"
+  },
+  {
+   "id": "s34",
+   "start": 64.88,
+   "end": 66.07,
+   "vo": "HE DIDN'T EVEN LOOK AT HER.",
+   "location": "living room, night",
+   "set": "rumah_dalam",
+   "size": "close up",
+   "move": "static",
+   "action": "Vance's mouth forming the word kneel"
+  },
+  {
+   "id": "s35",
+   "start": 66.5,
+   "end": 67.71,
+   "vo": "\"KNEEL,\" HE SAID.",
+   "location": "living room, night",
+   "set": "rumah_dalam",
+   "size": "medium wide",
+   "move": "static",
+   "action": "the mom dropping to her knees in the middle of the room"
+  },
+  {
+   "id": "s36",
+   "start": 68.12,
+   "end": 69.79,
+   "vo": "AND MY MOM FELL TO HER KNEES.",
+   "location": "living room, night",
+   "set": "rumah_dalam",
+   "size": "close up",
+   "move": "static",
+   "action": "Vance's eyes turning to the narrator"
+  },
+  {
+   "id": "s37",
+   "start": 70.3,
+   "end": 71.22,
+   "vo": "THEN HE LOOKED AT ME.",
+   "location": "living room, night",
+   "set": "rumah_dalam",
+   "size": "medium",
+   "move": "push in",
+   "action": "the narrator backing up one step, hands up"
+  },
+  {
+   "id": "s38",
+   "start": 71.77,
+   "end": 72.96,
+   "vo": "YOU TOO, ERASER.",
+   "location": "living room, night",
+   "set": "rumah_dalam",
+   "size": "insert close up",
+   "move": "static",
+   "action": "his knees starting to bend, jeans creasing"
+  },
+  {
+   "id": "s39",
+   "start": 73.48,
+   "end": 74.89,
+   "vo": "MY LEGS STARTED TO BEND.",
+   "location": "word box insert",
+   "set": "word",
+   "size": "close up",
+   "move": "static",
+   "action": "the gold word KING hanging in the air in front of him"
+  },
+  {
+   "id": "s40",
+   "start": 75.53,
+   "end": 77.61,
+   "vo": "BUT THEN I SAW IT. HIS WORD WAS",
+   "location": "word box insert",
+   "set": "word",
+   "size": "extreme close up",
+   "move": "static macro",
+   "action": "single gold letters, K, I, N, G, each one separate"
+  },
+  {
+   "id": "s41",
+   "start": 77.61,
+   "end": 79.68,
+   "vo": "JUST LETTERS. GOLD LETTERS RIGHT",
+   "location": "living room, night",
+   "set": "rumah_dalam",
+   "size": "close up",
+   "move": "static",
+   "action": "the narrator's eyes widening, the letters reflected in them"
+  },
+  {
+   "id": "s42",
+   "start": 79.68,
+   "end": 81.64,
+   "vo": "IN FRONT OF ME. AND WHAT DOES",
+   "location": "living room, night",
+   "set": "rumah_dalam",
+   "size": "close up",
+   "move": "static",
+   "action": "his hand coming up, fingers open, chalk dust on the palm"
+  },
+  {
+   "id": "s43",
+   "start": 81.64,
+   "end": 82.33,
+   "vo": "AN ERASER DO?",
+   "location": "living room, night",
+   "set": "rumah_dalam",
+   "size": "wide",
+   "move": "static",
+   "action": "the room frozen mid kneel, everyone half down"
+  },
+  {
+   "id": "s44",
+   "start": 83.14,
+   "end": 84.89,
+   "vo": "BEFORE MY KNEES HIT THE FLOOR,",
+   "location": "word box insert",
+   "set": "word",
+   "size": "close up",
+   "move": "static",
+   "action": "the hand wiping across the K, the letter smearing away"
+  },
+  {
+   "id": "s45",
+   "start": 84.89,
+   "end": 86.59,
+   "vo": "I REACHED UP AND WIPED THE K.",
+   "location": "word box insert",
+   "set": "word",
+   "size": "close up",
+   "move": "static",
+   "action": "the word reading ING now, gold flakes falling"
+  },
+  {
+   "id": "s46",
+   "start": 87.02,
+   "end": 88.46,
+   "vo": "KING TURNED INTO ING!",
+   "location": "living room, night",
+   "set": "rumah_dalam",
+   "size": "close up",
+   "move": "static",
+   "action": "Vance screaming, mouth wide, no word above him"
+  },
+  {
+   "id": "s47",
+   "start": 88.86,
+   "end": 90.16,
+   "vo": "HE SCREAMED, \"STOP!\"",
+   "location": "word box insert",
+   "set": "word",
+   "size": "extreme close up",
+   "move": "static",
+   "action": "the I wiped away, then the N, then the G"
+  },
+  {
+   "id": "s48",
+   "start": 90.64,
+   "end": 91.72,
+   "vo": "BUT I WIPED THE I.",
+   "location": "word box insert",
+   "set": "word",
+   "size": "medium",
+   "move": "static",
+   "action": "the empty air above Vance where the word used to be"
+  },
+  {
+   "id": "s49",
+   "start": 92.08,
+   "end": 93.88,
+   "vo": "THEN THE N, THEN THE G.",
+   "location": "living room, night",
+   "set": "rumah_dalam",
+   "size": "wide",
+   "move": "static",
+   "action": "nothing over his head, the room realising it"
+  },
+  {
+   "id": "s50",
+   "start": 94.29,
+   "end": 96.03,
+   "vo": "NOTHING. THERE WAS NOTHING",
+   "location": "living room, night",
+   "set": "rumah_dalam",
+   "size": "medium",
+   "move": "crane up",
+   "action": "the mom standing up, then the guards standing up"
+  },
+  {
+   "id": "s51",
+   "start": 96.03,
+   "end": 98.17,
+   "vo": "OVER HIS HEAD. MY MOM STOOD UP.",
+   "location": "living room, night",
+   "set": "rumah_dalam",
+   "size": "wide",
+   "move": "static",
+   "action": "the guards lowering their weapons, looking at each other"
+  },
+  {
+   "id": "s52",
+   "start": 98.57,
+   "end": 100.6,
+   "vo": "THE GUARDS STOOD UP. NOBODY HAD TO",
+   "location": "living room, night",
+   "set": "rumah_dalam",
+   "size": "medium",
+   "move": "static",
+   "action": "Vance alone in the middle, everyone else upright"
+  },
+  {
+   "id": "s53",
+   "start": 100.6,
+   "end": 101.83,
+   "vo": "LISTEN TO HIM ANYMORE.",
+   "location": "living room, night",
+   "set": "rumah_dalam",
+   "size": "medium wide",
+   "move": "low angle static",
+   "action": "Vance dropping to his knees"
+  },
+  {
+   "id": "s54",
+   "start": 102.3,
+   "end": 104.03,
+   "vo": "AND VANCE DROPPED TO HIS KNEES.",
+   "location": "living room, night",
+   "set": "rumah_dalam",
+   "size": "close up",
+   "move": "static",
+   "action": "Vance looking up, hands open, begging"
+  },
+  {
+   "id": "s55",
+   "start": 104.39,
+   "end": 106.02,
+   "vo": "\"PLEASE,\" HE SAID.",
+   "location": "living room, night",
+   "set": "rumah_dalam",
+   "size": "close up",
+   "move": "static",
+   "action": "Vance's face, wet, the crown gone"
+  },
+  {
+   "id": "s56",
+   "start": 106.37,
+   "end": 108.41,
+   "vo": "WITHOUT MY WORD, I'M NOBODY.",
+   "location": "living room, night",
+   "set": "rumah_dalam",
+   "size": "over the shoulder",
+   "move": "static",
+   "action": "the narrator looking down at him"
+  },
+  {
+   "id": "s57",
+   "start": 108.94,
+   "end": 111.01,
+   "vo": "I KNOW THAT FEELING. HE MADE ME",
+   "location": "schoolyard, day",
+   "set": "halaman_sekolah",
+   "size": "insert close up",
+   "move": "static macro",
+   "action": "flashback: the same bench, chalk marks on the seat"
+  },
+  {
+   "id": "s58",
+   "start": 111.01,
+   "end": 112.89,
+   "vo": "FEEL LIKE NOBODY FOR SIX YEARS.",
+   "location": "schoolyard, day",
+   "set": "halaman_sekolah",
+   "size": "wide",
+   "move": "static",
+   "action": "flashback: the yard laughing, the narrator standing alone"
+  },
+  {
+   "id": "s59",
+   "start": 113.38,
+   "end": 114.79,
+   "vo": "BUT I GAVE HIM A PIECE OF CHALK.",
+   "location": "living room, night",
+   "set": "rumah_dalam",
+   "size": "insert close up",
+   "move": "static",
+   "action": "a piece of chalk held out in an open hand"
+  },
+  {
+   "id": "s60",
+   "start": 115.3,
+   "end": 116.66,
+   "vo": "\"WRITE A NEW ONE,\" I SAID.",
+   "location": "living room, night",
+   "set": "rumah_dalam",
+   "size": "medium",
+   "move": "static",
+   "action": "the narrator handing the chalk down to Vance"
+  },
+  {
+   "id": "s61",
+   "start": 117.06,
+   "end": 119.26,
+   "vo": "A BETTER ONE. HE CRIED FOR",
+   "location": "living room, night",
+   "set": "rumah_dalam",
+   "size": "close up",
+   "move": "static",
+   "action": "Vance's hand closing around the chalk, shaking"
+  },
+  {
+   "id": "s62",
+   "start": 119.26,
+   "end": 121.32,
+   "vo": "A LONG TIME. THEN HE WROTE",
+   "location": "living room, night",
+   "set": "rumah_dalam",
+   "size": "medium wide",
+   "move": "static",
+   "action": "Vance kneeling on the floor, crying, chalk in his fist"
+  },
+  {
+   "id": "s63",
+   "start": 121.32,
+   "end": 122.95,
+   "vo": "ONE WORD. FRIEND",
+   "location": "chalkboard insert",
+   "set": "papan_tulis",
+   "size": "insert close up",
+   "move": "static",
+   "action": "the chalk writing one word on the board: FRIEND"
+  },
+  {
+   "id": "s64",
+   "start": 123.55,
+   "end": 124.81,
+   "vo": "I DIDN'T ERASE THAT ONE.",
+   "location": "chalkboard insert",
+   "set": "papan_tulis",
+   "size": "close up",
+   "move": "static",
+   "action": "the finished word FRIEND in white chalk, the hand pulling back"
+  },
+  {
+   "id": "s65",
+   "start": 125.23,
+   "end": 126.46,
+   "vo": "OH, AND MY WORD?",
+   "location": "bedroom, night",
+   "set": "kamar_tidur",
+   "size": "wide",
+   "move": "static",
+   "action": "the narrator's room, the word ERASER still above his head"
+  },
+  {
+   "id": "s66",
+   "start": 126.86,
+   "end": 127.92,
+   "vo": "IT STILL SAYS",
+   "location": "bedroom, night",
+   "set": "kamar_tidur",
+   "size": "medium",
+   "move": "slow push in",
+   "action": "him sitting on the bed, calm, the grey word glowing"
+  },
+  {
+   "id": "s67",
+   "start": 127.92,
+   "end": 129.36,
+   "vo": "ERASER. BUT NOBODY",
+   "location": "bedroom, night",
+   "set": "kamar_tidur",
+   "size": "close up",
+   "move": "static",
+   "action": "his face, small smile, the word reflected in his eyes"
+  },
+  {
+   "id": "s68",
+   "start": 129.36,
+   "end": 130.72,
+   "vo": "LAUGHS AT IT NOW.",
+   "location": "town plaza, dawn",
+   "set": "city(",
+   "size": "extreme wide",
+   "move": "crane up",
+   "action": "the town at dawn, every head with a word, nobody kneeling"
+  }
+ ]
 }

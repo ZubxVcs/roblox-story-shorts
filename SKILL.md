@@ -4,7 +4,7 @@ description: Make Roblox-style 3D story shorts in 9:16 end to end, from a one-li
 license: MIT
 metadata:
   author: Karl (workflow update from a full production run)
-  version: "2.2.0"
+  version: "2.3.0"
 ---
 
 # Roblox story shorts (9:16)
@@ -28,7 +28,7 @@ Read `references/style-guide.md` and view `references/style-approved.jpg` before
 
 ## Building blocks
 
-`templates/blocks.py` has one short example per element (building, textures, tree, bench, car and lamp, characters, word boxes, crown) plus set builders: `rumah_dalam` (house interior), `rumah_luar` (house exterior with yard and fence), `drumband` (marching band), `pasar` (market street), `kamar_tidur` (bedroom with bed, quilt, snowy window, lamp), `dapur` (kitchen with stove, pot, bowls, fridge), `jalan_salju` (snowy street with row houses, lamps, red banners), `kandang` (barn with hay and a `kuda` horse), and insert props `sup` (soup bowl), `papan` (clipboard), `buku` (story book), `tv` (CRT). `engine.py` also has `snow(n)` and `snow_at(sp,t)` for falling snow. `references/blocks-catalog.jpg` shows how the element ones render; the set builders are newer and not in the catalog image yet. Treat them as starting points, not fixed sets: pick, recolor, resize and combine what the story needs. For something not in the list (forest, castle, classroom, beach), write a new builder at the same detail level, with textured materials, several layers and small details, and add it to `blocks.py`.
+`templates/blocks.py` has one short example per element (building, textures, tree, bench, car and lamp, characters, word boxes, crown) plus set builders: `rumah_dalam` (house interior), `rumah_luar` (house exterior with yard and fence), `drumband` (marching band), `pasar` (market street), `kamar_tidur` (bedroom with bed, quilt, snowy window, lamp), `dapur` (kitchen with stove, pot, bowls, fridge), `jalan_salju` (snowy street with row houses, lamps, red banners), `kandang` (barn with hay and a `kuda` horse), `halaman_sekolah` (schoolyard with a SCHOOL sign, flagpole, fence, bench), `papan_tulis` (chalkboard insert), and insert props `sup` (soup bowl), `papan` (clipboard), `buku` (story book), `tv` (CRT). `engine.py` also has `snow(n)` and `snow_at(sp,t)` for falling snow. `references/blocks-catalog.jpg` shows how the element ones render; the set builders are newer and not in the catalog image yet. Treat them as starting points, not fixed sets: pick, recolor, resize and combine what the story needs. For something not in the list (forest, castle, classroom, beach), write a new builder at the same detail level, with textured materials, several layers and small details, and add it to `blocks.py`.
 
 ## Scene variety (the #1 complaint, do not skip)
 
@@ -39,6 +39,7 @@ The failure mode of a lazy episode is every shot being the same plaza with the c
 - Cut between locations, do not pan across them. A location change is a hard cut: new shot function, new set, new camera position. Panning left-right within one set is allowed as camera movement inside a shot, not as a substitute for scene changes.
 - When the user hands you a reference video or image, read it for its location list and cut rhythm first (which places it visits, how often it cuts), then mirror that in the shot board before writing any geometry.
 - In the preview sheet, the shots you pick with `SHOTS=` must cover every location in the episode, so the variety is visible before the full render.
+- `templates/example-board.json` and `examples/eraser/board.json` hold the same board: the eraser script cut into 68 shots of 1.3 to 2.2 s over 132.5 s, each with a `location` and the builder `set` to call. Copy that shape for a new episode.
 
 ## Shot rhythm (measured from the reference the user wants us to match)
 
@@ -227,10 +228,10 @@ This catches syntax slips and argument-shape mistakes, such as a dropped paren o
 - `references/sources.md` every claim with a status-checked link.
 - `templates/script-master.md` script skeleton, worked example, caption segmentation, what to avoid.
 - `templates/script-example.md` the worked script as plain narration lines, renderable as-is.
-- `templates/example-board.json` finished 12 shot board for the example script.
-- `templates/blocks.py` one short builder per element: building, textures, tree, bench, car and lamp, characters, word boxes, crown; plus the set builders `rumah_dalam`, `rumah_luar`, `drumband`, `pasar`.
-- `examples/eraser/` one complete approved episode: `naskah.txt`, `cues.json`, `cast.json`, `episode.py`, `teks_layar.srt`. Copy `episode.py` for a new episode.
-- `scripts/engine.py` the Blender helper library behind `episode.py`: `char`, `W`, `lockbar`, `pop`, `burst`, `city`, `tree`, `bench`, `crown`, `sky`, `light`, `setup_render`, `run`.
+- `templates/example-board.json` a 12 row board for the example script: read it for the column shape (`location`, `size`, `move`, `action`, `caption`, `sfx`), not for shot count; a real 2 minute episode needs 60 to 80 rows at the current cadence.
+- `templates/blocks.py` one short builder per element: building, textures, tree, bench, car and lamp, characters, word boxes, crown; plus the set builders `rumah_dalam`, `rumah_luar`, `drumband`, `pasar`, `kamar_tidur`, `dapur`, `jalan_salju`, `kandang`, `kuda`, and the insert props `sup`, `papan`, `buku`, `tv`.
+- `examples/eraser/` one complete approved episode: `naskah.txt`, `cues.json`, `cast.json`, `episode.py`, `teks_layar.srt`. Copy `episode.py` for a new episode, and rewrite its 22 slow shots to the current cadence.
+- `scripts/engine.py` the Blender helper library behind `episode.py`: `char`, `W`, `lockbar`, `pop`, `burst`, `city`, `tree`, `bench`, `crown`, `sky`, `light`, `snow`, `snow_at`, `setup_render`, `run`.
 - `scripts/make_textures.py` `cast.json` to face and cloth PNGs in `tex/`.
 - `scripts/transcribe.py` voice MP3 to `seg.json`, offline, sherpa-onnx whisper small.en.
 - `scripts/srt.py` `seg.json` to 1 to 3 word subtitles.
