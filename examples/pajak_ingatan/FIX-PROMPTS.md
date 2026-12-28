@@ -6,7 +6,7 @@ Dipakai kalau preview dari cloud udah jadi dan ada yang salah. Jangan regenerate
 
 Masalah yang kelihatan di preview:
 
-- s10 (preview 1): dua telur ceplok dobel, harusnya satu mangkuk bubur
+- s10 (preview 1): keluar dua telur ceplok numpuk, harusnya dua mangkuk bubur (ayah masak buat dua orang)
 - s30 (preview 2): rambut ibu dari belakang gumpal kaya sanggul gede nutup tengkuk, aneh
 - s38 (preview 2): kertasnya nulis "KARL", nama asli, harusnya nama fiksi
 - s09 dan s15 (preview 1): ada objek putih lonjong kaya telur, padsahal mangkuk atau cincin
@@ -58,10 +58,11 @@ short dark brown bob, smooth blocky hair cap ending at the jawline, neck visible
 Revisi cuma 6 shot ini, jangan regenerate yang lain. Ganti nama anak jadi OREN, nama ibu jadi MARA,
 jangan ada nama asli di kertas mana pun.
 
-s10: satu mangkuk bubur di atas meja kayu, sendok kayu di dalamnya, uap tipis.
-Satu mangkuk saja, tidak ada telur, tidak ada piring kedua, tidak ada objek putih lonjong lain.
-Roblox style 3D render, 9:16, close up, static, cold morning light through the window, shallow depth of field.
-negative: two bowls, two eggs, fried egg, stacked plates, extra spoon, text.
+s10: dua mangkuk bubur ditaruh BERDAMPINGAN di atas meja kayu, satu sendok kayu di tiap mangkuk,
+uap tipis naik, dilihat dari sudut atas 45 derajat. Jangan numpuk, jangan ada telur.
+Isinya bubur gandum putih kental dengan sedikit madu, bukan telur ceplok.
+Roblox style 3D render, 9:16, high angle close up, static, cold morning light through the window.
+negative: fried egg, sunny side up, egg yolk, stacked bowls, one bowl on top of another, plates, text.
 
 s30: ibu jalan dari belakang di jalan salju malam, mantel abu, kuncir satu turun di tengah punggung.
 Pakai blok rambut baru: rambut rata mengikuti kepala, kuncir kecil lurus, tengkuk kelihatan,

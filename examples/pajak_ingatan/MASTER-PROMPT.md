@@ -119,9 +119,9 @@ no wider than the neck, ears half covered, back of the neck clearly visible, fla
 NO bun, NO high ponytail, NO big hair mass
 ```
 
-### Satu mangkuk, bukan dua
+### Mangkuk bubur: dua berdampingan, jangan telur
 
-Tiap shot bubur cuma satu mangkuk di meja dengan satu sendok kayu. Kalau ada yang dobel, regenerate shot itu pakai negative: two bowls, two eggs, fried egg, stacked plates.
+Shot s10 memang dua mangkuk (ayah masak buat dua orang), tapi harus BERDAMPINGAN di meja, bukan numpuk, dan isinya bubur gandum, bukan telur ceplok. Negative wajib: fried egg, egg yolk, sunny side up, stacked bowls, plates.
 
 ## 4. Peta shot (61 shot, 124.7 detik)
 
