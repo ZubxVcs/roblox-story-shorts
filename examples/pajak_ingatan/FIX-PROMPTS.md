@@ -1,5 +1,7 @@
 # FIX PROMPTS: Pajak Ingatan, revisi preview 1-3
 
+STATUS: s38 (nama jadi OREN) dan s30 (rambut jadi bob pendek) SUDAH dikerjakan langsung di gambar, lihat pajak-ingatan-preview-v2.zip. Yang masih perlu regen cuma s10 (dua telur jadi dua mangkuk bubur) plus shot dobel yang angle-nya sama.
+
 Dipakai kalau preview dari cloud udah jadi dan ada yang salah. Jangan regenerate semua, cuma shot yang disebut. Paste bagian "Prompt patch" ke chat yang sama.
 
 ## 0. Yang dicek dari priveu.zip
