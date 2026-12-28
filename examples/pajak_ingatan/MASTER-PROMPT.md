@@ -33,7 +33,7 @@ ATURAN KERAS:
    rumah_dalam. menara_pajak tulis pakai detail yang sama: material bertekstur, beberapa lapis,
    detail kecil, kamera sendiri.
 6. TEKS DI DUNIA pakai text(): papan pajak di depan menara ("TAX: ONE MEMORY"), kertas kolektor
-   ("PAJAK MUSIM DINGIN - NAMA: KARL"), bingkai nama di depan tiap pintu rumah.
+   ("PAJAK MUSIM DINGIN - NAMA: OREN"), bingkai nama di depan tiap pintu rumah.
 7. CUACA: snow(n) di luar fungsi shot, snow_at(sp,t) di dalam a(t). Ada di shot desa, jalan
    malam, menara luar.
 8. KAMERA: cam()/look()/push(), lensa 38-55, dof nyala, tiap shot punya posisi kamera sendiri.
@@ -97,6 +97,31 @@ ROBLOX R6 avatar, blocky six part body, square head with stud on top, hard edges
 skin #F5CD30, dark brown blocky hair, grey cloth coat, dark trousers, black boots,
 height 5 studs, proportions 1:1 blocky
 ```
+
+### Nama fiksi (wajib)
+
+Nama anak di kertas pajak: *OREN*. Nama ibu: *MARA*. Dilarang memakai nama asli siapa pun, termasuk KARL atau Karel, di teks dalam dunia, kertas, papan, caption, atau prompt gambar. Blok teks kertas:
+
+```
+a cream paper notice with a red wax seal, bold clear lettering reading exactly
+"PAJAK MUSIM DINGIN" on the first line and "NAMA: OREN" on the second line,
+all caps, black ink, no other text, spelling exactly OREN
+```
+
+### Rambut ibu dari belakang
+
+Ibu itu cewek muda R6. Dari belakang rambutnya rata mengikuti kepala, satu kuncir turun di tengah punggung, tengkuk kelihatan. Jangan pakai sanggul atau gumpalan bulat besar di belakang kepala.
+
+```
+ROBLOX R6 female avatar, smooth blocky hair cap that follows the skull shape, dark brown hair,
+one low ponytail hanging straight down the centre of the back to mid back, thin blocky ponytail
+no wider than the neck, ears half covered, back of the neck clearly visible, flat hair silhouette,
+NO bun, NO high ponytail, NO big hair mass
+```
+
+### Satu mangkuk, bukan dua
+
+Tiap shot bubur cuma satu mangkuk di meja dengan satu sendok kayu. Kalau ada yang dobel, regenerate shot itu pakai negative: two bowls, two eggs, fried egg, stacked plates.
 
 ## 4. Peta shot (61 shot, 124.7 detik)
 
