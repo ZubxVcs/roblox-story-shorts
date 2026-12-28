@@ -4,7 +4,7 @@ description: Make Roblox-style 3D story shorts in 9:16 end to end, from a one-li
 license: MIT
 metadata:
   author: Karl (workflow update from a full production run)
-  version: "2.5.0"
+  version: "2.6.0"
 ---
 
 # Roblox story shorts (9:16)
@@ -15,7 +15,7 @@ If you are starting a new episode, read `PROMPT.md` first: it is the short versi
 
 ## Host with no tools (cloud chat, phone, Claude or ChatGPT web)
 
-If the host gives you no shell, no Blender and no file system, do NOT report the task as unsupported and do not stop. Switch to `chat-edition/SKILL.md` inside this folder and follow it: script, shot board, image prompts, caption SRT, sound plan, one artifact per message. Same rules, same rhythm numbers, same set names, only the pixels are made by the human with an image generator and an editor. Say in one line that you are running the cloud route.
+If the host gives you no shell, no Blender and no file system, do NOT report the task as unsupported and do not stop. Switch to `chat-edition/SKILL.md` inside this folder and follow it: script, shot board, image prompts, caption SRT, sound plan, one artifact per message. Same rules, same rhythm numbers, same set names, only the pixels are made by the human with an image generator and an editor. Say in one line that you are running the cloud route. The same file is registered as its own skill, `roblox-story-shorts-cloud` (the loader indexes the nested `chat-edition/SKILL.md`), so on a tool-less host load that name directly.
 
 ## Defaults (already decided, do not ask again)
 
@@ -114,6 +114,17 @@ ffmpeg -hide_banner -i audio.mp3 -af ebur128=peak=true -f null - 2>&1 | grep -E 
 ## Writing episode.py
 
 Copy `examples/eraser/episode.py` and change the cast, shot functions and SHOTS table (start, end, function, args; contiguous, ending at audio length). Each shot function builds its set once and returns `anim(t)`. `engine.py` gives: `char`, `W` (boxed word), `lockbar`, `pop`, `burst`/`sparks`, `bob`, `swing`, `arm`, `push`, `look`, `city`, `tree`, `bench`, `crown`, `sky`, `light`. Add new props or sets as functions rather than editing old ones. A new setting that is not a city needs its own builder.
+
+## Character animation: nobody slides
+
+The second complaint after scene variety: characters glide across the frame like a sticker on ice. The root cause is code that only moves `location` and never rotates a leg. Legs now hang from hip pivots (`LEGS`), same as arms (`ARMS`), so they can swing.
+
+- Standing character: call `walk(r, t)` inside `a(t)` on every frame. Legs alternate, arms counter-swing, the root bobs a few centimetres.
+- Moving from A to B: `stride(r, t, frm, to, dur, face=...)`. It walks the root along the line, locks the leg rhythm to the distance so the feet do not skate, and ends standing with the legs at zero.
+- Gestures: `point(r, i, t, at, dur=1.4)` (0 right arm, 1 left arm), `nod(r, t)`, `shiver(r, t)` for cold, fear or crying, `arm(r, i, v)` for a fixed pose, `swing(r, t)` for a loose idle sway.
+- Never write `r.location.x += ...` by hand. If a shot needs the character somewhere else, use `stride` with the real duration, or give the character a new starting position in a new shot.
+- A close up still gets motion: `walk` with a small amplitude or a `nod`, otherwise the frame is a photo.
+- `arm()` poses are absolute radians on the shoulder pivot: around -1.3 points an arm forward, +0.6 lifts it back. Keep the two arms out of phase so nobody looks like a T-pose.
 
 Common traps: white word boxes with strong emission become unreadable; front buildings taller than about 12 units hide the sky; keep word boxes inside the frame width.
 
@@ -239,7 +250,7 @@ This catches syntax slips and argument-shape mistakes, such as a dropped paren o
 - `templates/example-board.json` and `examples/eraser/board.json` hold the same 68-row board for the eraser episode: one row per shot with `start`, `end`, `vo`, `location`, `set`, `size`, `move`, `action`. Copy its shape for a new episode and run `scripts/board_from_srt.py` to get the rows from a caption SRT.
 - `templates/blocks.py` one short builder per element: building, textures, tree, bench, car and lamp, characters, word boxes, crown; plus the set builders `rumah_dalam`, `rumah_luar`, `drumband`, `pasar`, `kamar_tidur`, `dapur`, `jalan_salju`, `kandang`, `kuda`, `halaman_sekolah`, `papan_tulis`, and the insert props `sup`, `papan`, `buku`, `tv`.
 - `examples/eraser/` one complete approved episode: `naskah.txt`, `cues.json`, `cast.json`, `episode.py`, `teks_layar.srt`. Copy `episode.py` for a new episode, and rewrite its 22 slow shots to the current cadence.
-- `scripts/engine.py` the Blender helper library behind `episode.py`: `char`, `W`, `lockbar`, `pop`, `burst`, `city`, `tree`, `bench`, `crown`, `sky`, `light`, `snow`, `snow_at`, `setup_render`, `run`.
+- `scripts/engine.py` the Blender helper library behind `episode.py`: `char`, `W`, `lockbar`, `pop`, `burst`, `city`, `tree`, `bench`, `crown`, `sky`, `light`, `snow`, `snow_at`, `setup_render`, `run`, plus the animation set `legs`, `walk`, `stride`, `point`, `nod`, `shiver`, `arm`, `swing`, `bob`. Legs and arms hang from hip and shoulder pivots (`LEGS`, `ARMS`), so `walk`/`stride` swing them; a character moved by editing `location` alone will slide.
 - `scripts/make_textures.py` `cast.json` to face and cloth PNGs in `tex/`.
 - `scripts/transcribe.py` voice MP3 to `seg.json`, offline, sherpa-onnx whisper small.en. It runs about 8x slower than realtime on the 2 core box, so a 2 minute clip costs ~17 minutes: when you only need the words, or the script already has a caption SRT, post the file to 9Router `/v1/audio/transcriptions` instead (see the 9router-stt skill) and take the timings from the existing `teks_layar.srt` via `scripts/board_from_srt.py`.
 - `scripts/srt.py` `seg.json` to 1 to 3 word subtitles.
@@ -261,5 +272,5 @@ Two copies exist: the installed skill (`~/.hermes/skills/roblox-story-shorts`) a
 1. Copy the changed files across (`skill_view` only shows the installed side; the repo side is plain files).
 2. `git add -A`, commit with the version bump, `git push origin main`, confirm `git rev-parse HEAD origin/main` match.
 3. Rebuild the download zip with Python `zipfile` (the box has no `zip` binary), walking the repo but skipping `.git` and `__pycache__`; never ship `__pycache__` left behind by `py_compile`.
-4. Put the zip in `~/homelab/files/` (served at `https://files.firjatu.my.id/`), add the new row at the top of `~/homelab/files/index.html`, and move the old version under `Versi lama`.
+4. Put the zip in `~/homelab/files/` (served at `https://files.firjatu.my.id/`), add the new row at the top of `~/homelab/files/index.html`, and move the old version under `Versi lama`. Ship a second zip for the cloud edition: `roblox-story-shorts-cloud-v<ver>.zip` holding exactly one entry, `roblox-story-shorts-cloud/SKILL.md`. Cloud chat uploaders reject bundles that carry .py/.bat/images, and the nested skill's own `name:` must stay `roblox-story-shorts-cloud` (not the parent name) or the loader cannot index it. Bump the version string in the nested file together with the parent.
 5. Cloudflare caches zip responses for 4 hours (`max-age=14400`): the plain URL keeps serving the old bytes. Link it with `?v=2` in the index and in chat, or bump the filename, then verify with `curl -sI` that `content-length` matches the local file.

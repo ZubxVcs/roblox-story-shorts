@@ -2,7 +2,7 @@ import bpy,bmesh,math,random,sys
 from mathutils import Vector,noise
 import os
 D=os.path.join(os.path.dirname(os.path.abspath(__file__)),'tex','')
-M={};ME={};ARMS={}
+M={};ME={};ARMS={};LEGS={}
 import json
 _h=os.path.dirname(os.path.abspath(__file__))
 CAST=json.load(open(next(p for p in (os.path.join(_h,'cast.json'),os.path.join(_h,'..','examples','eraser','cast.json')) if os.path.exists(p))))
@@ -108,10 +108,11 @@ def char(x,y,z=0,face=0,tx='c1',pants='2a3148',hair='4a2b18',mood='happy',arms=(
     col=CAST['cloth'][tx][1]
     sh=mat(col,0,.85,0,.25,30);pm=mat(pants,0,.85,0,.35,22,.18);sm=mat(shoe,0,.5)
     for dx in (-.5,.5):
+        lp=empty((dx,0,hip),r);LEGS.setdefault(r.name,[]).append(lp)
         if kneel:
-            box((dx,.45,.3),(.96,1.6,.6),pm,.1,r);box((dx,0,.8),(.96,.95,.6),pm,.1,r);box((dx,1.35,.3),(.98,.4,.62),sm,.14,r)
+            box((0,.45,.3-hip),(.96,1.6,.6),pm,.1,lp);box((0,0,.8-hip),(.96,.95,.6),pm,.1,lp);box((0,1.35,.3-hip),(.98,.4,.62),sm,.14,lp)
         else:
-            box((dx,0,1.2),(.96,.98,1.6),pm,.09,r);box((dx,-.08,.24),(1.0,1.18,.48),sm,.16,r);box((dx,-.08,.06),(1.03,1.22,.13),mat('30323a'),.04,r)
+            box((0,0,1.2-hip),(.96,.98,1.6),pm,.09,lp);box((0,-.08,.24-hip),(1.0,1.18,.48),sm,.16,lp);box((0,-.08,.06-hip),(1.03,1.22,.13),mat('30323a'),.04,lp)
     box((0,0,hip+1),(2,1,2),sh,.12,r)
     decal(lambda u,v:(-.94+1.88*u,-.506,hip+.06+1.88*v),2,2,imgmat(tx+'.png'),r)
     box((0,0,hip+.06),(2.04,1.04,.16),mat('2a2222'),.03,r)
@@ -325,6 +326,39 @@ def bob(r,t,amp=.06,speed=3.2,phase=0,z=None):
 def swing(r,t,amp=.5,speed=7):
     for i,(p,a) in enumerate(ARMS.get(r.name,[])): p.rotation_euler.x=a+math.sin(t*speed+i*math.pi)*amp
 def arm(r,i,v): ARMS[r.name][i][0].rotation_euler.x=v
+def legs(r,t,amp=.55,speed=6,phase=0):
+    for i,p in enumerate(LEGS.get(r.name,[])): p.rotation_euler.x=math.sin(t*speed+phase+i*math.pi)*amp
+def walk(r,t,amp=.55,speed=6,phase=0,bobamp=.06):
+    """In-place walk cycle: legs alternate, arms counter-swing, body bobs on every step. Use it on any character that is standing or moving; never leave a walking character rigid."""
+    legs(r,t,amp,speed,phase)
+    for i,(p,a) in enumerate(ARMS.get(r.name,[])): p.rotation_euler.x=a-math.sin(t*speed+phase+i*math.pi)*amp*.8
+    base=r.get('z',None)
+    if base is None: r['z']=r.location.z;base=r.location.z
+    r.location.z=base+abs(math.sin(t*speed+phase))*bobamp
+def stride(r,t,frm,to,dur,amp=.55,steps=None,face=None,arc=0):
+    """Walk a character from frm to to in dur seconds, legs and arms in the same rhythm as the ground speed, so the feet do not skate."""
+    k=max(0,min(1,t/dur));x=ease(k)
+    r.location.x=frm[0]+(to[0]-frm[0])*x;r.location.y=frm[1]+(to[1]-frm[1])*x
+    if face is not None: r.rotation_euler.z=face
+    d=math.hypot(to[0]-frm[0],to[1]-frm[1]);n=steps or max(2,round(d/1.1));sp=math.pi*n/dur
+    legs(r,t,amp,sp)
+    for i,(p,a) in enumerate(ARMS.get(r.name,[])): p.rotation_euler.x=a-math.sin(t*sp+i*math.pi)*amp*.8
+    base=r.get('z',None)
+    if base is None: r['z']=r.location.z;base=r.location.z
+    r.location.z=base+abs(math.sin(t*sp))*.06
+def point(r,i,t,at,dur=1.4,v=-1.4):
+    """Raise one arm forward and hold it: 0 right, 1 left."""
+    k=max(0,min(1,(t-at)/.25))*max(0,min(1,(at+dur-t)/.25));arm(r,i,v*k)
+def nod(r,t,amp=.1,speed=9,phase=0):
+    """Small head nod through the whole body; cheap agreement or listening beat."""
+    base=r.get('rz',None)
+    if base is None: r['rz']=r.rotation_euler.x;base=r.rotation_euler.x
+    r.rotation_euler.x=base+abs(math.sin(t*speed+phase))*amp
+def shiver(r,t,amp=.05,speed=26):
+    """Tiny fast shake for cold, fear or crying."""
+    base=r.get('sx',None)
+    if base is None: r['sx']=r.location.x;base=r.location.x
+    r.location.x=base+math.sin(t*speed)*amp
 def look(a,b,ta,tb,x):
     c=bpy.context.scene.camera;p=Vector(L(a,b,x));q=Vector(L(ta,tb,x));c.location=p
     c.rotation_euler=(q-p).to_track_quat('-Z','Y').to_euler();c.data.dof.focus_distance=(q-p).length
@@ -409,7 +443,7 @@ def run(SHOTS):
         todo=[f for f in frames if not os.path.exists(name(f))]
         if not todo: continue
         print(f'=== Adegan {si+1}/{len(SHOTS)}: {fn.__name__} ({len(todo)} frame)',flush=True)
-        bpy.ops.wm.read_factory_settings(use_empty=True);M.clear();ME.clear();ARMS.clear()
+        bpy.ops.wm.read_factory_settings(use_empty=True);M.clear();ME.clear();ARMS.clear();LEGS.clear()
         setup_render(mode);anim=fn(e-s,**kw)
         for f in todo:
             anim(f/fps-s)

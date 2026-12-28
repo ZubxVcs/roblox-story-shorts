@@ -4,12 +4,12 @@ description: Write Roblox-style 3D story shorts (9:16) for the Meridian History 
 license: MIT
 metadata:
   author: Karl
-  version: "2.5.0"
+  version: "2.6.0"
 ---
 
 # Roblox story shorts, cloud edition
 
-This edition runs in a plain chat window: Claude, ChatGPT, Gemini, any model that has no terminal, no Blender, no file system. Nothing here needs a script to run.
+This file is the whole skill. Paste it as the project instructions or the first message of a cloud chat (Claude, ChatGPT, Gemini, or the Hermes cloud host), then send the story idea. The host needs no tool: no shell, no Blender, no file system. The terminal edition `roblox-story-shorts` owns the render pipeline; anything about Blender, `episode.py` or ffmpeg belongs there, not here.
 
 You produce, in order: the script, the shot board, the image prompts, the caption cues and the narration text ready for the voice tool. The human pastes those into an image generator, a voice tool and an editor.
 
@@ -68,6 +68,7 @@ Karl's reference: tiktok `@nitestrs`, 275 cuts in 480 s. Median shot 1.58 s, mea
 - Every 3 or 4 shots put an insert (hands, a word box, a door, a paper) or a wide establishing shot.
 - Shot size rotates: extreme wide, wide, medium, over the shoulder, close up, extreme close up, insert. No two neighbouring shots with the same size.
 - Every shot gets one camera move only: static, slow push in, dolly back, tilt up, pan, handheld drift, cut to black.
+- A character that changes place WALKS. In the prompt and in the board action, write the step: "he walks from the gate to the table, arms swinging, boots hitting the snow". Never write a character as sliding or gliding, and never move a character only by moving the camera: a walking body is legs apart, arms opposite, one boot forward. Close ups still get motion, a nod, a breath, a hand closing on a handle.
 
 ## Scene variety (the number one complaint, do not skip)
 

@@ -33,12 +33,18 @@ ATURAN WAJIB, ini yang bikin hasilnya bagus:
 9. CAPTION. 1-3 kata per cue, huruf kecil, kuning atau putih dengan stroke hitam, lower third,
    jangan masuk 320 px paling bawah dan tepi kanan.
 10. BAHASA. Semua judul, caption, teks di dalam dunia pakai bahasa yang diminta, konsisten.
+11. ANIMASI KARAKTER. Karakter yang pindah tempat WAJIB jalan kaki pakai stride()/walk(), bukan
+    digeser location-nya. Setelah char(), panggil walk(r,t) tiap frame untuk karakter yang berdiri,
+    stride(r,t,frm,to,dur,face) untuk yang berjalan dari titik A ke B, point(r,i,t,at) buat nunjuk,
+    nod(r,t) buat manggut, shiver(r,t) buat dingin atau nangis. Kaki dan tangan harus kelihatan
+    bergerak di tiap shot yang ada karakternya. Dilarang: karakter meluncur tanpa langkah kaki.
 
 URUTAN KERJA, ada checkpoint:
 A. Tulis board.json: satu baris per shot isinya id, start, end, vo, location, set, size, move, action.
    Target 60-80 baris. Tunjukkan ke gue, tunggu oke.
 B. Tulis episode.py: satu fungsi per shot, baris pertama fungsi manggil set builder,
-   return fungsi animasi a(t). Kamera di-set di dalam fungsi shot.
+   return fungsi animasi a(t). Karakter yang berdiri pakai walk(r,t), yang berjalan lintas frame pakai
+   stride(r,t,frm,to,dur,face). Kamera di-set di dalam fungsi shot.
 C. Render preview: SHOTS=<12-16 nomor> PW=540 CPU=1 SP=36 blender -b --python-exit-code 1 -P episode.py -- cek
    Pilih nomor yang nyakup SEMUA lokasi dan minimal 3 insert. Tile jadi satu sheet, LIHAT sheet-nya,
    bandingkan item per item sama references/style-guide.md, perbaiki yang gagal, baru kirim ke gue.
@@ -51,6 +57,7 @@ YANG GAGAL DAN JANGAN DIULANG:
 - lokasi pindah tapi nyambung pakai pan
 - deskripsi kosong, gak ada insert, gak ada wide establishing
 - dua shot berurutan dengan ukuran dan move yang sama
+- karakter digeser (nge-slide) dari kiri ke kanan tanpa kaki dan tangan bergerak
 ```
 
 ## English version
@@ -85,6 +92,11 @@ HARD RULES, these are what make it look good:
 9. CAPTIONS. 1-3 words per cue, lowercase, yellow or white fill with a black stroke, lower third,
    keep out of the bottom 320 px and the right edge.
 10. LANGUAGE. Titles, captions and in-world text all in the requested language, consistently.
+11. CHARACTER ANIMATION. A character that changes place WALKS with stride()/walk(), never slides by
+    moving its location. After char(), call walk(r, t) every frame for a standing character,
+    stride(r, t, frm, to, dur, face) to cross from A to B, point(r, i, t, at) to point, nod(r, t) to
+    nod, shiver(r, t) for cold or crying. Legs and arms must visibly move in every shot that has a
+    character. Forbidden: a character gliding with no leg or arm motion.
 
 WORK ORDER, with checkpoints:
 A. Write board.json: one row per shot with id, start, end, vo, location, set, size, move, action.
@@ -103,6 +115,7 @@ WHAT FAILED BEFORE, DO NOT REPEAT:
 - changing location with a pan instead of a cut
 - empty descriptions, no inserts, no wide establishing shots
 - two neighbouring shots with the same size and move
+- a character sliding across the frame with its legs and arms frozen
 ```
 
 ## Checklist before you say done
@@ -111,6 +124,7 @@ WHAT FAILED BEFORE, DO NOT REPEAT:
 - [ ] at least 4 locations, each with 2-4 angles
 - [ ] an insert or wide establishing shot every 3rd or 4th row
 - [ ] no two neighbouring rows share `size` or `move`
+- [ ] every shot with a character calls walk/stride so the legs and arms move, nobody slides
 - [ ] every shot function calls its set builder on the first line
 - [ ] preview sheet covers every location, and it was looked at against style-guide.md
 - [ ] captions sit above the bottom 320 px, 1-3 words, one colour for the whole episode
