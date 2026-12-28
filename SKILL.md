@@ -4,7 +4,7 @@ description: Make Roblox-style 3D story shorts in 9:16 end to end, from a one-li
 license: MIT
 metadata:
   author: Karl (workflow update from a full production run)
-  version: "2.4.0"
+  version: "2.5.0"
 ---
 
 # Roblox story shorts (9:16)
@@ -12,6 +12,10 @@ metadata:
 The user says an idea; you run the pipeline below without re-interviewing. Talk to the user in their language (casual Indonesian if that is what they write).
 
 If you are starting a new episode, read `PROMPT.md` first: it is the short version of this skill with the rhythm numbers, the set list and the checkpoints.
+
+## Host with no tools (cloud chat, phone, Claude or ChatGPT web)
+
+If the host gives you no shell, no Blender and no file system, do NOT report the task as unsupported and do not stop. Switch to `chat-edition/SKILL.md` inside this folder and follow it: script, shot board, image prompts, caption SRT, sound plan, one artifact per message. Same rules, same rhythm numbers, same set names, only the pixels are made by the human with an image generator and an editor. Say in one line that you are running the cloud route.
 
 ## Defaults (already decided, do not ask again)
 
@@ -36,7 +40,7 @@ Read `references/style-guide.md` and view `references/style-approved.jpg` before
 
 The failure mode of a lazy episode is every shot being the same plaza with the camera sliding left and right. It reads as one static set with a pan, not a story. Rules:
 
-- Every episode uses at least 4 DIFFERENT locations, each shot from a different angle of them. Example arc: snowy street -> kitchen -> bedroom -> barn -> back to the street. The example board in `templates/example-board.json` alternates tower, kitchen, bridge, kitchen, tower.
+- Every episode uses at least 4 DIFFERENT locations, each shot from a different angle of them. Example arc: snowy street -> kitchen -> bedroom -> barn -> back to the street. The board in `templates/example-board.json` alternates town plaza, schoolyard, living room and word-box inserts.
 - Each shot function builds its own set at the top (`city(...)`, `rumah_dalam()`, `pasar()`, ...). `run()` already clears the scene between shots, so a shot that calls no set builder shows an empty void. Never let two neighbouring shots share the same set unless the story genuinely stays in one place.
 - Cut between locations, do not pan across them. A location change is a hard cut: new shot function, new set, new camera position. Panning left-right within one set is allowed as camera movement inside a shot, not as a substitute for scene changes.
 - When the user hands you a reference video or image, read it for its location list and cut rhythm first (which places it visits, how often it cuts), then mirror that in the shot board before writing any geometry.
@@ -232,22 +236,23 @@ This catches syntax slips and argument-shape mistakes, such as a dropped paren o
 - `references/sources.md` every claim with a status-checked link.
 - `templates/script-master.md` script skeleton, worked example, caption segmentation, what to avoid.
 - `templates/script-example.md` the worked script as plain narration lines, renderable as-is.
-- `templates/example-board.json` a 12 row board for the example script: read it for the column shape (`location`, `size`, `move`, `action`, `caption`, `sfx`), not for shot count; a real 2 minute episode needs 60 to 80 rows at the current cadence.
-- `templates/blocks.py` one short builder per element: building, textures, tree, bench, car and lamp, characters, word boxes, crown; plus the set builders `rumah_dalam`, `rumah_luar`, `drumband`, `pasar`, `kamar_tidur`, `dapur`, `jalan_salju`, `kandang`, `kuda`, and the insert props `sup`, `papan`, `buku`, `tv`.
+- `templates/example-board.json` and `examples/eraser/board.json` hold the same 68-row board for the eraser episode: one row per shot with `start`, `end`, `vo`, `location`, `set`, `size`, `move`, `action`. Copy its shape for a new episode and run `scripts/board_from_srt.py` to get the rows from a caption SRT.
+- `templates/blocks.py` one short builder per element: building, textures, tree, bench, car and lamp, characters, word boxes, crown; plus the set builders `rumah_dalam`, `rumah_luar`, `drumband`, `pasar`, `kamar_tidur`, `dapur`, `jalan_salju`, `kandang`, `kuda`, `halaman_sekolah`, `papan_tulis`, and the insert props `sup`, `papan`, `buku`, `tv`.
 - `examples/eraser/` one complete approved episode: `naskah.txt`, `cues.json`, `cast.json`, `episode.py`, `teks_layar.srt`. Copy `episode.py` for a new episode, and rewrite its 22 slow shots to the current cadence.
 - `scripts/engine.py` the Blender helper library behind `episode.py`: `char`, `W`, `lockbar`, `pop`, `burst`, `city`, `tree`, `bench`, `crown`, `sky`, `light`, `snow`, `snow_at`, `setup_render`, `run`.
 - `scripts/make_textures.py` `cast.json` to face and cloth PNGs in `tex/`.
-- `scripts/transcribe.py` voice MP3 to `seg.json`, offline, sherpa-onnx whisper small.en.
+- `scripts/transcribe.py` voice MP3 to `seg.json`, offline, sherpa-onnx whisper small.en. It runs about 8x slower than realtime on the 2 core box, so a 2 minute clip costs ~17 minutes: when you only need the words, or the script already has a caption SRT, post the file to 9Router `/v1/audio/transcriptions` instead (see the 9router-stt skill) and take the timings from the existing `teks_layar.srt` via `scripts/board_from_srt.py`.
 - `scripts/srt.py` `seg.json` to 1 to 3 word subtitles.
 - `scripts/music.py` `cues.json` plus voice to a mixed, ducked `audio.mp3` around -14 LUFS.
 - `scripts/pack.py` bundle a project into a Windows render zip with `RENDER.bat`.
+- `scripts/board_from_srt.py <teks_layar.srt> [out.json] [--cap 2.4] [--cues 3]` groups caption cues into the 60 to 80 shot skeleton (`id, start, end, vo` plus empty `location, set, size, move, action`) and prints the median shot length. Grouping by the clock, never by sentence, is what produces the tight cadence; 140 cues land on 68 shots at 1.63 s median.
 - `scripts/check_blocks.py` runs every builder in `templates/blocks.py` against stubbed engine functions and fails on an argument-shape slip in about a second, no Blender needed. Run it after any edit to `blocks.py`; a clean run still leaves the builder visually unrendered.
 - `scripts/new_project.py` scaffold a project folder.
 - `scripts/tts.py` render narration with the chosen backend, tag stripping, retries.
 - `scripts/captions.py` cue JSON to burned ASS captions, per-series colour, safe-area margin.
 - `assets/RENDER.bat` Windows menu: 1 check stills, 2 360p test, 3 1080p EEVEE, 4 1080p Cycles.
 - `assets/BACA_DULU.txt` the plain three step readme that ships in the render zip.
-- `chat-edition/` prompt-only variant for models without tools.
+- `chat-edition/SKILL.md` the cloud edition (v2.5.0): self-contained prompt-only skill for hosts with no tools, written to be zipped alone as `roblox-story-shorts-cloud`.
 
 ## Keeping the installed skill and the distributable in sync
 
